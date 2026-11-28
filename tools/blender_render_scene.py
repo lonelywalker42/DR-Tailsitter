@@ -33,9 +33,11 @@ def make_material(name, rgba, emission=0.0):
     return mat
 
 
-def orient(theta, nose_axis="+y"):
+def orient(theta, nose_axis="cad"):
     """World rotation for a body pitched by ``theta`` with the nose along +X."""
     mapping = {
+        # shipped CAD asset: nose along -Z, wingspan along +X -> nose +X, span +Y, up +Z
+        "cad": Matrix(((0.0, 0.0, -1.0), (1.0, 0.0, 0.0), (0.0, -1.0, 0.0))).to_4x4(),
         "+y": Matrix.Rotation(-math.pi / 2.0, 4, "Z"),
         "-y": Matrix.Rotation(math.pi / 2.0, 4, "Z"),
         "+x": Matrix.Identity(4),
@@ -104,7 +106,7 @@ def build_scene(data):
     bpy.ops.object.camera_add(location=(0, -10, 4))
     camera = bpy.context.object
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 9.0
+    camera.data.ortho_scale = 6.5
     scene.camera = camera
     return scene, empty, mesh, camera
 
@@ -112,7 +114,7 @@ def build_scene(data):
 def aim_camera(camera, pose):
     """Place the orthographic camera at a fixed 3/4 offset from the aircraft."""
     target = Matrix.Translation((pose["x"], 0.0, pose["z"]))
-    camera.location = (pose["x"] + 4.5, -9.5, pose["z"] + 3.8)
+    camera.location = (pose["x"] + 3.5, -7.5, pose["z"] + 3.2)
     look = target.to_translation() - camera.location
     camera.rotation_euler = look.to_track_quat("-Z", "Y").to_euler()
 

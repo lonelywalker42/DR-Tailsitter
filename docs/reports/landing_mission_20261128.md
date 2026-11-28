@@ -49,3 +49,10 @@ and the state-tracking panel (V, gamma, theta, thrust, elevator).
 The plant is longitudinal only, and its alpha domain does not allow a vertical hover capture
 (gamma = 90 deg needs alpha near 180 deg), so the landing is a shallow forward touchdown, not a
 tailsitter vertical landing. No wind, gusts, sensor noise or navigation error are modelled.
+
+## 6. Attitude figure and STL animation
+
+- `landing_mission_attitudes.png`: the actual flown trajectory over the full mission with 14 airframe
+  attitude markers (about one every 4 s), the reference dashed, the target point and time labels.
+- `landing_stl.gif` and `landing_pose_grid.png`: the same trace rendered with the binary CAD airframe
+  (`assets/model/DR-Tailsitter.stl`), camera following the vehicle, nose `+X`, span `+Y`.

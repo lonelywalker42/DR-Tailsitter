@@ -58,6 +58,8 @@ and the 41-point alpha table. Numeric values are unchanged from the MATLAB sourc
 - `docs/figures/pentagon_cruise_20261128/`: five-leg cruise mission figure.
 - `docs/figures/landing_mission_20261128/`: landing trajectory, attitude and tracking figure.
 - `docs/figures/stl_transition_20261128/`: Blender-rendered transition GIF and airframe pose grid.
+- `docs/figures/landing_mission_20261128/`: landing STL animation, landing pose grid and the
+  actual-track attitude figure.
 - `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
 
 ## Limitations

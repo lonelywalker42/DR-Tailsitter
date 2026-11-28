@@ -15,6 +15,12 @@ Blender renderings of the minimum-time transition reference using the repository
 Six poses along the same run are rendered individually and composed with time and pitch labels into
 `docs/figures/stl_transition_20261128/pose_grid.png` (2160x2265, 300 dpi).
 
+## 2b. Landing mission
+
+`python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz \
+    --outdir results/stl_visuals_landing` renders the 54 s landing trace: `landing_stl.gif`
+(36 frames) and `landing_pose_grid.png` (6 poses), archived next to the landing figures.
+
 ## 3. Reproduction
 
 ```bash
@@ -28,6 +34,6 @@ the trajectory pipeline.
 
 ## 4. Limits
 
-The airframe orientation depends on the model's forward axis; `--nose-axis` selects it (`+y` by
-default for this asset). The render is a visualisation of the saved trace only - it does not
+The shipped CAD frame is nose `-Z`, span `+X`; `--nose-axis cad` (default) maps it to nose `+X`,
+span `+Y`. Other meshes can override the mapping. The render is a visualisation of the saved trace only - it does not
 re-integrate the plant, add sensor effects or claim structural validity of the mesh.

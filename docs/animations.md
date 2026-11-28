@@ -10,7 +10,7 @@ renderings of a saved trajectory.
 
 ```bash
 python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
-python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz
+python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz --outdir results/stl_visuals_landing
 ```
 
 Outputs:
@@ -27,8 +27,9 @@ shading, so no GPU is required and no materials are baked.
 ## Frame conventions
 
 - STL is imported at `0.001` scale (millimetres to metres).
-- The mesh is parented to an empty whose pose is `(x, 0, z)` plus pitch; the optional `--nose-axis`
-  flag (`+y` default, `-y`, `+x`, `-x`) selects which model axis points forward.
+- The mesh is parented to an empty whose pose is `(x, 0, z)` plus pitch. The shipped CAD frame is
+  nose along `-Z` and wingspan along `+X`; `--nose-axis cad` (default) maps it to nose `+X`,
+  span `+Y`, up `+Z`. Other meshes can use `+y`, `-y`, `+x`, `-x`.
 - `z` is altitude relative to the lowest point of the run, so the aircraft lands on the ground plane
   used by the scene.
 - The camera is a 3/4 follow view (orthographic, 9 m) so the airframe keeps a constant on-screen size.

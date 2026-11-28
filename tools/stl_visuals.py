@@ -83,7 +83,7 @@ def main(argv=None):
     parser.add_argument("--trace", type=Path, default=ROOT / "results/landing/landing_mission.npz")
     parser.add_argument("--outdir", type=Path, default=ROOT / "results/stl_visuals")
     parser.add_argument("--blender", default=None)
-    parser.add_argument("--nose-axis", choices=("+y", "-y", "+x", "-x"), default="+y")
+    parser.add_argument("--nose-axis", choices=("cad", "+y", "-y", "+x", "-x"), default="cad")
     parser.add_argument("--frames", type=int, default=36)
     parser.add_argument("--fps", type=float, default=15.0)
     parser.add_argument("--width", type=int, default=720)

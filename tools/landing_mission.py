@@ -264,6 +264,63 @@ def draw(reference_table, trace, landing_xy, output):
     return output
 
 
+
+def draw_attitudes(table, trace, target_xy, output):
+    """Actual landing trajectory with airframe attitudes along the tracked run."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+    from matplotlib.offsetbox import AnnotationBbox, DrawingArea
+    from matplotlib.lines import Line2D
+
+    plt.rcParams.update({
+        "font.family": ["Arial", "Microsoft YaHei", "DejaVu Sans"],
+        "font.size": 7.4, "axes.linewidth": 0.6, "axes.spines.top": False,
+        "axes.spines.right": False, "legend.frameon": False,
+        "svg.fonttype": "none", "pdf.fonttype": 42,
+    })
+
+    def glyph(ax, x, h, theta, half=5.5):
+        direction = np.array([math.cos(theta), math.sin(theta)])
+        lateral = np.array([-direction[1], direction[0]])
+        size = 3.0 * half
+        icon = DrawingArea(size, size, clip=False)
+        mid = np.array([size / 2, size / 2])
+
+        def seg(p0, p1, colour, width):
+            icon.add_artist(Line2D([p0[0], p1[0]], [p0[1], p1[1]], color=colour, lw=width, solid_capstyle="round"))
+
+        seg(mid - 1.05 * half * direction, mid + 1.15 * half * direction, "#f08029", 1.9)
+        seg(mid + 0.10 * half * direction - 0.95 * half * lateral,
+            mid + 0.10 * half * direction + 0.95 * half * lateral, "#f08029", 1.6)
+        ax.add_artist(AnnotationBbox(icon, (x, h), frameon=False, pad=0, annotation_clip=False, zorder=8))
+
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.86, bottom=0.13)
+    ax.plot(table["px_m"], table["h_m"], color=COL["ref"], lw=1.0, ls="--", label="参考轨迹")
+    ax.plot(trace["x"], trace["h"], color=COL["act"], lw=1.4, label="实际飞行轨迹")
+    picks = np.linspace(0, trace["x"].size - 1, 14).astype(int)
+    for index in picks:
+        glyph(ax, float(trace["x"][index]), float(trace["h"][index]), float(trace["theta"][index]))
+        if index in picks[[0, 7, 13]]:
+            ax.annotate(f"{trace['t'][index]:.1f} s", (float(trace["x"][index]), float(trace["h"][index])),
+                        textcoords="offset points", xytext=(0, 11), ha="center", fontsize=5.8, color=MUTED)
+    ax.plot(*target_xy, "X", ms=9, color=COL["mark"], mec="white", mew=0.8, label="目标落点", zorder=10)
+    ax.axhline(0.0, color=MUTED, lw=0.5, ls=(0, (4, 3)))
+    ax.set_xlabel("水平位置 x (m)")
+    ax.set_ylabel("高度 H (m)")
+    ax.set_title("着陆任务：实际轨迹与飞行姿态（每 ~4 s 一个姿态）", fontsize=8.6, loc="left")
+    ax.legend(fontsize=6.0, loc="upper right")
+    fig.suptitle("Landing mission tracking and attitude", fontsize=10.5, weight="bold", y=0.97)
+    fig.text(0.5, 0.925, "TVLQR tracked shallow descent; markers show the airframe pitch along the flown path",
+             ha="center", fontsize=6.4, color=MUTED)
+    output = Path(output)
+    for suffix, kwargs in (("png", dict(dpi=300)), ("pdf", {}), ("svg", {})):
+        fig.savefig(output.with_suffix("." + suffix), **kwargs)
+    plt.close(fig)
+    return output
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--target-x", type=float, default=700.0, help="touchdown station along the cruise line (m)")
@@ -328,6 +385,8 @@ def main(argv=None):
     print(json.dumps({k: report[k] for k in ("duration_s", "target_xy", "touchdown_xy",
                                              "touchdown_miss_m", "max_abs_error")}, ensure_ascii=False, indent=1))
     print(draw(table, trace, (args.target_x, args.h_target), output).resolve())
+    print(draw_attitudes(table, trace, (args.target_x, args.h_target),
+                         output.with_name("landing_mission_attitudes")).resolve())
 
 
 if __name__ == "__main__":
