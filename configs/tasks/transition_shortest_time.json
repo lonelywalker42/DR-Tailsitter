@@ -1,0 +1,115 @@
+{
+ "schema_version": "dr-tailsitter-task-v1",
+ "physics": {
+  "thrust_min_N": 0.0,
+  "thrust_max_N": 80.0,
+  "elevator_min_deg": -20.0,
+  "elevator_max_deg": 30.0,
+  "elevator_rate_limit_degps": 300.0,
+  "minimum_speed_mps": 0.5,
+  "actuator_tau_thrust_s": 0.1,
+  "actuator_tau_elevator_s": 0.1,
+  "inverse_scan_points": 121,
+  "inverse_root_residual_tolerance": 1e-08,
+  "thrust_rate_limit_Nps": null,
+  "q_limit_radps": null,
+  "alpha_derivative_tolerance": 1e-08,
+  "sigma_min_Aq": 1e-09,
+  "residual_tolerance_N": 1e-06,
+  "inverse_query_cache_enabled": true,
+  "inverse_query_cache_max_entries": 256,
+  "inverse_query_cache_max_bytes": 33554432,
+  "root_candidate_cache_enabled": true,
+  "root_candidate_cache_max_entries": 128,
+  "root_candidate_cache_max_bytes": 8388608,
+  "lightweight_root_kernel_enabled": true,
+  "implicit_kernel_enabled": true,
+  "inverse_branch_max_refinements": 8
+ },
+ "demand": {
+  "kind": "ball",
+  "radius": 1.0
+ },
+ "W": [
+  [
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0
+  ]
+ ],
+ "planning": {
+  "objective_kind": "shortest_time",
+  "direction": "backward",
+  "mode": "zero_reserve",
+  "parameterization": "flat_spline",
+  "spline_intervals": 8,
+  "mesh_points": 13,
+  "initial_time_s": 6.0,
+  "tf_min_s": 0.1,
+  "tf_max_s": 24.0,
+  "fixed_transition_time_s": null,
+  "initial_height_m": 50.0,
+  "minimum_height_m": 20.0,
+  "maximum_climb_m": 5.0,
+  "terminal_px_min_m": 1.0,
+  "max_iter": 120,
+  "ftol": 1e-10,
+  "secondary_objective_kind": "none",
+  "max_exchange_rounds": 24,
+  "exchange_dense_count": 33,
+  "exchange_boundary_count": 16,
+  "exchange_time_refinement_rounds": 2,
+  "dense_physical_grid_count": 65,
+  "include_interior_witnesses": true,
+  "height_integral_order": 16,
+  "height_integral_scale_m2s": 100.0,
+  "height_integral_weight": 1.0,
+  "reserve_radius_profile": {
+   "base_radius": 0.0
+  },
+  "demand_mu": 1.0,
+  "feasibility_recovery": true,
+  "feasibility_max_iter": 12,
+  "restart_seed": 102,
+  "feasibility_tolerance": 1e-06,
+  "continuous_residual_tolerance": 0.005,
+  "reserve_mode": "demand",
+  "feasibility_ftol": 1e-12
+ },
+ "reserve": {
+  "phase_count": 13,
+  "direction_count": 64,
+  "radial_samples": 25,
+  "max_radius": 1.0,
+  "bisection_iterations": 20
+ },
+ "stage_price": {
+  "centers": [
+   0.2,
+   0.5,
+   0.8
+  ],
+  "half_width": 0.1,
+  "epsilons": [
+   0.002,
+   0.001
+  ],
+  "height_budgets_m2s": [
+   0.1,
+   1.0
+  ]
+ },
+ "wind_protocol": {
+  "deadline_s": 32.0,
+  "trigger_phase": 0.5,
+  "ramp_s": 0.5,
+  "hold_s": 1.0,
+  "fall_s": 0.5,
+  "terminal_hold_s": 2.0,
+  "wind_estimate": "zero"
+ },
+ "_comment": "Longitudinal transition task: shared model, path bounds and solver tolerances for the public release."
+}

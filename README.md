@@ -1,0 +1,65 @@
+# DR-TAILSITTER
+
+Longitudinal dynamics, transition trajectory optimization and a reduced-order five-leg cruise
+study for a tailsitter UAV.
+
+The repository collects one auditable baseline: a longitudinal plant (state
+`x = [x_e, h, V, gamma, theta, q]`, control `u = [T, delta_e]`), the flat-output transcription used
+for transition trajectory optimization, three objectives (minimum time `Jt`, minimum height change
+`Jh`, minimum position snap `Js`), a bank-limited five-leg cruise layer, and figure tooling.
+
+## What is inside
+
+| Area | Module | Notes |
+|---|---|---|
+| plant and inverse model | `src/aircraft` | aerodynamic data in JSON, constant-maneuver inverse, execution plant |
+| reference / transcription | `src/reference`, `src/ocp` | degree-7 flat spline, direct transcription, lifted OCP, dense audit |
+| solvers | `src/solvers` | SLSQP / SQP / COBYQA / TRUST-CONSTR registry |
+| capability | `src/capability` | constant-maneuver classification, demand, correction |
+| transition objectives | `tools/transition_objectives.py` | `Jt` / `Jh` references, fixed-duration minimum `Js`, (x, H) figures, 3D poses |
+| five-leg cruise | `tools/pentagon_cruise.py` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
+| data | `data/model/aero_cfg2.json` | sine-fit coefficients, elevator table, alpha table |
+| model asset | `assets/model/DR-Tailsitter.stl` | binary STL, millimetres, 91,735 facets |
+
+## Quickstart
+
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -e ".[dev,opt]"
+.venv/Scripts/python tools/pentagon_cruise.py --speed 18 --bank-max-deg 25
+.venv/Scripts/python tools/transition_objectives.py --poses-3d \
+    --output results/transition_objectives/objectives_three_way
+.venv/Scripts/python -m unittest discover -s tests -v
+```
+
+The minimum-snap experiment needs the optional CasADi dependency and IPOPT:
+
+```bash
+.venv/Scripts/python tools/transition_objectives.py --solve-snap --poses-3d \
+    --snap-duration 2.6476277667442987 \
+    --output results/transition_objectives/objectives_three_way_T2648
+```
+
+## Model data
+
+`data/model/aero_cfg2.json` is the public data form of the aerodynamic model used by the plant:
+12-term sine fits (`cDfit`, `cLfit`, `cmfit`, `czfit`), an 11-point monotone elevator moment table,
+and the 41-point alpha table. Numeric values are unchanged from the MATLAB source; the schema is
+`dr-tailsitter-aero-v1`.
+
+## Figures
+
+- `docs/figures/transition_objectives_20261128/`: (x, H) trajectories coloured by airspeed and
+  the 3D airframe-pose figure (PDF/PNG).
+- `docs/figures/pentagon_cruise_20261128/`: five-leg cruise mission figure.
+- `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
+
+## Limitations
+
+Read `docs/limitations.md` before drawing conclusions: longitudinal only (no lateral aerodynamics,
+no ailerons or rudder), kinematic lateral cruise layer, fixed-duration local snap candidate without
+the full acceptance audit, and aerodynamic data that must be re-identified for another airframe.
+
+## License
+
+Apache-2.0. See `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md`.

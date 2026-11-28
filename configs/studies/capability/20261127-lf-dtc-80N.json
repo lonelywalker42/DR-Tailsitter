@@ -1,0 +1,178 @@
+{
+ "comment": "LF-DTC constant-maneuver corridor and capability study at a 80 N thrust limit (T/W = 1.2559); paired with the other thrust limit by identical grids.",
+ "model_config": "configs/tasks/transition_shortest_time.json",
+ "physics_overrides": {
+  "thrust_max_N": 80.0
+ },
+ "corridors": {
+  "V_mps": {
+   "start": 0.5,
+   "stop": 25.0,
+   "step": 0.5
+  },
+  "gamma_deg": {
+   "start": -90,
+   "stop": 90,
+   "step": 2
+  },
+  "maneuvers": [
+   [
+    -0.4,
+    -0.4
+   ],
+   [
+    0.0,
+    -0.4
+   ],
+   [
+    0.4,
+    -0.4
+   ],
+   [
+    0.8,
+    -0.4
+   ],
+   [
+    -0.4,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.4,
+    0.0
+   ],
+   [
+    0.8,
+    0.0
+   ],
+   [
+    -0.4,
+    0.4
+   ],
+   [
+    0.0,
+    0.4
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    0.8,
+    0.4
+   ]
+  ]
+ },
+ "c0_projection": {
+  "V_mps": {
+   "start": 0.5,
+   "stop": 25.0,
+   "step": 0.5
+  },
+  "gamma_deg": {
+   "start": -90,
+   "stop": 90,
+   "step": 5
+  },
+  "nx_axis": {
+   "start": -1.0,
+   "stop": 2.25,
+   "step": 0.25
+  },
+  "nz_axis": {
+   "start": -1.0,
+   "stop": 1.5,
+   "step": 0.25
+  }
+ },
+ "maneuver_sets": {
+  "states": [
+   [
+    1.0,
+    85.0
+   ],
+   [
+    3.0,
+    60.0
+   ],
+   [
+    3.0,
+    0.0
+   ],
+   [
+    5.0,
+    30.0
+   ],
+   [
+    8.0,
+    10.0
+   ],
+   [
+    8.0,
+    -15.0
+   ],
+   [
+    12.0,
+    0.0
+   ],
+   [
+    20.0,
+    0.0
+   ]
+  ],
+  "nx_axis": {
+   "start": -1.2,
+   "stop": 2.2,
+   "step": 0.02
+  },
+  "nz_axis": {
+   "start": -1.2,
+   "stop": 1.6,
+   "step": 0.02
+  }
+ },
+ "profiles": {
+  "references": {
+   "shortest_time__forward": {
+    "reference_ocp": "configs/studies/reference_ocp/20261102-sampled-bounds-80N.json",
+    "case": "forward_Jt_T0_6"
+   },
+   "height_integral__forward": {
+    "reference_ocp": "configs/studies/reference_ocp/20261102-sampled-bounds-80N.json",
+    "case": "forward_JtwJh_w1"
+   },
+   "shortest_time__backward": {
+    "reference_ocp": "configs/studies/reference_ocp/20261102-sampled-bounds-80N.json",
+    "case": "backward_Jt_T0_6"
+   },
+   "height_integral__backward": {
+    "reference_ocp": "configs/studies/reference_ocp/20261102-sampled-bounds-80N.json",
+    "case": "backward_JtwJh_w1"
+   }
+  },
+  "phases": {
+   "start": 0.05,
+   "stop": 0.95,
+   "step": 0.05
+  },
+  "section_phases": [
+   0.2,
+   0.5,
+   0.8
+  ],
+  "section_half_width": 1.4,
+  "section_margin": 1.2,
+  "directions_deg": {
+   "start": 0,
+   "stop": 355,
+   "step": 5
+  },
+  "radial_step": 0.025,
+  "max_radius": 1.5,
+  "bisections": 12,
+  "trace_points": 201
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "comment": "2026-10-30 task (all settings as 20261030-verified-chain-80N) with state bounds V(t) in [0.5, 25] m/s and gamma(t) in [-90, 90] deg imposed at every NLP physical point and in the dense check instead of the B-spline coefficient hull (task range unchanged). Jt from cold seeds and from the verified coefficient-bound Jt*(M) (feasible here), and J' = Tf + w*Jh seeded from Jt*(M).",
+ "model_config": "configs/tasks/transition_shortest_time.json",
+ "pipeline": "verified_chain",
+ "jt_reference": "20261030-verified-chain-80N",
+ "overrides": {"enforce_height_bounds": false, "enforce_terminal_height": false, "maximum_climb_m": null, "state_bound_mode": "sampled_path"},
+ "physics_overrides": {"thrust_max_N": 80.0},
+ "mesh_chain": [8, 16],
+ "kink_widths": [5e-4, 2.5e-4],
+ "max_rounds": 10,
+ "min_grid": 257,
+ "grid_per_interval": 16,
+ "verification": {"dense_count": 4001},
+ "cases": [
+  {"direction": "forward", "objective_kind": "shortest_time", "initial_times_s": [4, 6]},
+  {"direction": "backward", "objective_kind": "shortest_time", "initial_times_s": [4, 6]},
+  {"direction": "forward", "objective_kind": "shortest_time", "seed_from_jt_reference": true, "initial_times_s": [0]},
+  {"direction": "backward", "objective_kind": "shortest_time", "seed_from_jt_reference": true, "initial_times_s": [0]},
+  {"direction": "forward", "objective_kind": "time_plus_weighted_height_integral", "time_height_weights": [0.1, 1]},
+  {"direction": "backward", "objective_kind": "time_plus_weighted_height_integral", "time_height_weights": [0.1, 1]}
+ ]
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the repository."
+title: "DR-TAILSITTER: longitudinal dynamics, transition optimization and five-leg cruise"
+authors:
+  - family-names: "CHEN"
+    given-names: "JINGWEI"
+version: 0.1.0
+license: Apache-2.0
+type: software

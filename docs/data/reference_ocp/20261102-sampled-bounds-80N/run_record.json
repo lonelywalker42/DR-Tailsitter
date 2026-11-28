@@ -1,0 +1,47 @@
+{
+ "study": "reference-ocp",
+ "action": "run",
+ "argv": [
+  "reference_ocp.py",
+  "run",
+  "--config",
+  "configs\\studies\\reference_ocp\\20261102-sampled-bounds-80N.json",
+  "--workers",
+  "3"
+ ],
+ "started_epoch": 1793627010.5199888,
+ "finished_epoch": 1793629773.9288962,
+ "git": {
+  "provenance": "recorded on a development branch before the public release; commit and branch removed"
+ },
+ "machine": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "parallel_workers": 3
+ },
+ "config_identity": "248c4b42d19a63cac132dde6",
+ "wall_s": 2763.4089074134827,
+ "exit_codes": {
+  "forward_Jt_T0_6": 0,
+  "forward_Jt_T0_4": 0,
+  "forward_Jt_seedref": 0,
+  "backward_Jt_T0_4": 0,
+  "backward_Jt_seedref": 0,
+  "backward_Jt_T0_6": 0,
+  "forward_JtwJh_w0.1": 0,
+  "forward_JtwJh_w1": 0,
+  "backward_JtwJh_w0.1": 0,
+  "backward_JtwJh_w1": 0
+ },
+ "source_hashes_at_run": {
+  "experiments/studies/reference_ocp.py": "2431ab98c8274b0aa400b9aa4b303020eb9026ec4663d3b481850c808e8b2ef2",
+  "src/ocp/lifted.py": "71d397433ec40052e6e509fb3d69e92a7d79e9bb3c455888f11cc9d3762590d9",
+  "src/ocp/solve.py": "06e3798022d20dd688ac6123f815d074fd9348eaa0841ae48e76d100c95e74a6",
+  "src/reference/flat_spline.py": "59c1beb62ba98166790e261843ff79cc2b98be457be52c51fadf220136a19785",
+  "src/aircraft/implicit.py": "a98cbdbab8626dd1aa30c8cf9d2aa4cdcfa21d1a4bf5c35567bf5f6adb5edc19",
+  "src/ocp/verification.py": "8c2a86dfed1a4ec80a1fdd7d85a25333682ebbba66aab29568ad5ef409eead94",
+  "src/ocp/audit.py": "7e32e20e7e362844db8eaa59795562cfe7fe16c3a846740df04a30bd1d557e42",
+  "src/aircraft/inverse.py": "2460508cedbd33c43e39ae088e2237e1295cf68a1fc19d22674e70a5e040d2c1",
+  "configs/tasks/transition_shortest_time.json": "ee1f0226a708ff080aafc27d46f151f246c53175205bcf6b391ae8f50e25f3a6"
+ }
+}
