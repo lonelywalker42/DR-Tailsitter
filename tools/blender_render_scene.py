@@ -12,10 +12,11 @@ def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def import_airframe(path):
+def import_airframe(path, display_scale=1.0):
     bpy.ops.wm.stl_import(filepath=str(path))
     obj = bpy.context.selected_objects[0]
-    obj.scale = (0.001, 0.001, 0.001)  # STL is in millimetres
+    scale = 0.001 * float(display_scale)  # STL is in millimetres; display_scale exaggerates for wide views
+    obj.scale = (scale, scale, scale)
     obj.name = "airframe_mesh"
     return obj
 
@@ -85,9 +86,9 @@ def build_scene(data):
     obj.color = (0.08, 0.42, 0.52, 1.0)
 
     # airframe
-    mesh = import_airframe(data["airframe"])
+    mesh = import_airframe(data["airframe"], data.get("airframe_scale", 1.0))
     mesh.data.materials.append(make_material("airframe", (0.95, 0.48, 0.15, 1.0)))
-    mesh.color = (0.93, 0.45, 0.12, 1.0)
+    mesh.color = (1.0, 0.42, 0.05, 1.0)
     empty = bpy.data.objects.new("aircraft", None)
     bpy.context.collection.objects.link(empty)
     mesh.parent = empty
@@ -102,17 +103,30 @@ def build_scene(data):
     fill.data.energy = 900.0
     fill.data.size = 14.0
 
-    # camera: 3/4 follow view, repositioned for every pose
+    # camera: follow view (default) or a fixed frame that contains the whole run
     bpy.ops.object.camera_add(location=(0, -10, 4))
     camera = bpy.context.object
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 6.5
+    camera.data.clip_start = 0.05
+    camera.data.clip_end = 5000.0
     scene.camera = camera
+    if data.get("camera") == "fixed":
+        span_x = max(1.0, max(point[0] for point in data["trajectory"]) - min(point[0] for point in data["trajectory"]))
+        top = max(1.0, max(point[1] for point in data["trajectory"]))
+        mid_x = 0.5 * (max(point[0] for point in data["trajectory"]) + min(point[0] for point in data["trajectory"]))
+        camera.data.ortho_scale = 1.3 * span_x + 10.0
+        camera.location = (mid_x + 0.35 * span_x, -0.55 * span_x - 12.0, top * 0.8 + 5.0)
+        look = __import__("mathutils").Vector((mid_x, 0.0, top * 0.45)) - __import__("mathutils").Vector(camera.location)
+        camera.rotation_euler = look.to_track_quat("-Z", "Y").to_euler()
+    else:
+        camera.data.ortho_scale = 6.5
     return scene, empty, mesh, camera
 
 
-def aim_camera(camera, pose):
-    """Place the orthographic camera at a fixed 3/4 offset from the aircraft."""
+def aim_camera(camera, pose, fixed=False):
+    """Place the orthographic camera at a fixed 3/4 offset from the aircraft (or keep it fixed)."""
+    if fixed:
+        return
     target = Matrix.Translation((pose["x"], 0.0, pose["z"]))
     camera.location = (pose["x"] + 3.5, -7.5, pose["z"] + 3.2)
     look = target.to_translation() - camera.location
@@ -122,7 +136,7 @@ def aim_camera(camera, pose):
 def render_frame(scene, empty, camera, pose, path, nose_axis):
     loc = Matrix.Translation((pose["x"], 0.0, pose["z"]))
     empty.matrix_world = loc @ orient(pose["theta"], nose_axis)
-    aim_camera(camera, pose)
+    aim_camera(camera, pose, fixed=(bpy.context.scene.get("fixed_camera", 0) == 1))
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
 
@@ -134,6 +148,7 @@ def main():
     frames_dir = outdir / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
     scene, empty, mesh, camera = build_scene(data)
+    scene["fixed_camera"] = 1 if data.get("camera") == "fixed" else 0
     scene.render.resolution_x = data.get("width", 720)
     scene.render.resolution_y = data.get("height", 460)
     scene.render.resolution_percentage = 100

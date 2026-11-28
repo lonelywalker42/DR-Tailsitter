@@ -25,6 +25,8 @@ python -m venv .venv && .venv/Scripts/pip install -e ".[dev,opt]"
 .venv/Scripts/python tools/landing_hover.py --target-x 620 --duration 60
     # OCP solve + 200 Hz TVLQR + STL-silhouette figure and GIF
 
+.venv/Scripts/python tools/landing_floor_compare.py --target-x 620 --target-h 2.0 --floor-h 0.0
+
 # tests
 .venv/Scripts/python -m unittest discover -s tests -v
 ```

@@ -1,0 +1,31 @@
+{
+ "baseline": {
+  "min_h": -13.563471451594857,
+  "end_h": 1.9999999999427516,
+  "end_theta_deg": 89.99571619962188,
+  "min_x": 549.6994982886789
+ },
+ "floor": {
+  "floor_h": 0.0,
+  "min_h": -0.016504942466433192,
+  "end_h": 2.000000000000007,
+  "end_theta_deg": 89.99571619962188,
+  "min_x": 619.3082553914383
+ },
+ "target": {
+  "x": 620.0,
+  "h": 2.0
+ },
+ "solves": {
+  "baseline": {
+   "status": "Solve_Succeeded",
+   "iterations": 113,
+   "wall_s": 33.156853900291026
+  },
+  "floor": {
+   "status": "Solve_Succeeded",
+   "iterations": 69,
+   "wall_s": 22.16034880001098
+  }
+ }
+}

@@ -12,6 +12,7 @@ renderings of a saved trajectory.
 python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
 python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz --outdir results/stl_visuals_landing
 python tools/stl_visuals.py --scenario landing --trace results/landing_hover/landing_hover_trace.npz --outdir results/stl_visuals_hover
+python tools/stl_visuals.py --scenario landing --trace results/landing_floor_compare/floor_plan.npz --camera fixed --outdir results/stl_visuals_floor_cap
 ```
 
 Outputs:
@@ -33,7 +34,8 @@ shading, so no GPU is required and no materials are baked.
   span `+Y`, up `+Z`. Other meshes can use `+y`, `-y`, `+x`, `-x`.
 - `z` is altitude relative to the lowest point of the run, so the aircraft lands on the ground plane
   used by the scene.
-- The camera is a 3/4 follow view (orthographic, 9 m) so the airframe keeps a constant on-screen size.
+- The camera is a 3/4 follow view by default; `--camera fixed` frames the whole trajectory and
+  `--airframe-scale` exaggerates the mesh (120x for the fixed view) so it stays readable.
 
 ## Notes
 

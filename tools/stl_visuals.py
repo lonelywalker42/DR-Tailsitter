@@ -88,6 +88,9 @@ def main(argv=None):
     parser.add_argument("--fps", type=float, default=15.0)
     parser.add_argument("--width", type=int, default=720)
     parser.add_argument("--height", type=int, default=460)
+    parser.add_argument("--camera", choices=("follow", "fixed"), default="follow")
+    parser.add_argument("--airframe-scale", type=float, default=None,
+                        help="display exaggeration; defaults to 30 for the fixed camera, 1 for follow")
     parser.add_argument("--no-render", action="store_true", help="only write scene.json")
     args = parser.parse_args(argv)
 
@@ -100,7 +103,9 @@ def main(argv=None):
     frames = [{"x": float(x[i]), "z": float(z[i]), "theta": float(theta[i])} for i in range(x.size)]
     stills = [frames[i] for i in np.linspace(0, len(frames) - 1, 6).astype(int)]
     scene = dict(airframe=str(AIRFRAME), trajectory=[[float(xi), float(zi)] for xi, zi in zip(x, z)],
-                 frames=frames, stills=stills, nose_axis=args.nose_axis,
+                 frames=frames, stills=stills, nose_axis=args.nose_axis, camera=args.camera,
+                 airframe_scale=(args.airframe_scale if args.airframe_scale is not None
+                                 else (120.0 if args.camera == "fixed" else 1.0)),
                  width=args.width, height=args.height, duration_s=duration)
 
     outdir = Path(args.outdir).resolve()

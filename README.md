@@ -21,6 +21,7 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 | cruise-to-touchdown landing | `tools/landing_mission.py` | flat-mapped shallow-descent reference, discrete TVLQR tracking on the execution plant |
 | STL visuals | `tools/stl_visuals.py`, `tools/blender_render_scene.py` | Blender animation GIF and pose grid from `assets/model/DR-Tailsitter.stl` |
 | hover landing | `tools/landing_hover.py` | OCP reference with terminal theta = 90 deg, 200 Hz TVLQR tracking, STL-silhouette pose figure and GIF |
+| altitude floor comparison | `tools/landing_floor_compare.py` | same landing with and without H >= 0, fixed-camera Blender GIFs |
 | data | `data/model/aero_cfg2.json` | sine-fit coefficients, elevator table, alpha table |
 | model asset | `assets/model/DR-Tailsitter.stl` | binary STL, millimetres, 91,735 facets |
 
@@ -33,6 +34,7 @@ python -m venv .venv
 .venv/Scripts/python tools/landing_mission.py --target-x 700
 .venv/Scripts/python tools/stl_visuals.py --scenario transition
 .venv/Scripts/python tools/landing_hover.py --target-x 620 --duration 60
+.venv/Scripts/python tools/landing_floor_compare.py --target-x 620 --target-h 2.0 --floor-h 0.0
 .venv/Scripts/python tools/transition_objectives.py --poses-3d \
     --output results/transition_objectives/objectives_three_way
 .venv/Scripts/python -m unittest discover -s tests -v
@@ -64,6 +66,8 @@ and the 41-point alpha table. Numeric values are unchanged from the MATLAB sourc
   actual-track attitude figure.
 - `docs/figures/landing_hover_20261129/`: hover-landing pose figure with the STL silhouette,
   the animated GIF of that panel, and the Blender render of the same plan.
+- `docs/figures/landing_floor_compare_20261129/`: unconstrained vs H>0 trajectories and the
+  two fixed-camera Blender animations.
 - `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
 
 ## Limitations
