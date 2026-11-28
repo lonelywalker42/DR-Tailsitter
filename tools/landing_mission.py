@@ -203,8 +203,8 @@ def draw(reference_table, trace, landing_xy, output):
             "#f08029", 1.5)
         ax.add_artist(AnnotationBbox(icon, (x, h), frameon=False, pad=0, annotation_clip=False, zorder=8))
 
-    fig = plt.figure(figsize=(7.4, 6.4))
-    grid = fig.add_gridspec(2, 2, left=0.075, right=0.98, top=0.90, bottom=0.085, wspace=0.24, hspace=0.36)
+    fig = plt.figure(figsize=(7.4, 6.8))
+    grid = fig.add_gridspec(2, 2, left=0.075, right=0.98, top=0.865, bottom=0.08, wspace=0.26, hspace=0.44)
 
     ax_plan = fig.add_subplot(grid[0, 0])
     ref_x, ref_h, ref_theta = reference_table["px_m"], reference_table["h_m"], reference_table["theta_rad"]
@@ -253,8 +253,8 @@ def draw(reference_table, trace, landing_xy, output):
     ax_trk2.set_ylabel("推力 T (N)")
     ax_trk.legend(fontsize=5.6, loc="best", ncol=3)
 
-    fig.suptitle("巡航到定点着陆：轨迹规划与 TVLQR 跟踪", fontsize=10.5, weight="bold", y=0.975)
-    fig.text(0.5, 0.938, "纵向平面 · 浅下滑着陆（模型无法在 α 域内表示垂直悬停捕获）",
+    fig.suptitle("巡航到定点着陆：轨迹规划与 TVLQR 跟踪", fontsize=10.5, weight="bold", y=0.985)
+    fig.text(0.5, 0.948, "纵向平面 · 浅下滑着陆（模型无法在 α 域内表示垂直悬停捕获）",
              ha="center", fontsize=6.4, color=MUTED)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -273,8 +273,8 @@ def main(argv=None):
     parser.add_argument("--v1", type=float, default=16.0)
     parser.add_argument("--gamma-deg", type=float, default=-4.0)
     parser.add_argument("--thrust-max", type=float, default=80.0)
-    parser.add_argument("--q-scale", type=float, default=1.0)
-    parser.add_argument("--r-scale", type=float, default=0.01)
+    parser.add_argument("--q-scale", type=float, default=3.0)
+    parser.add_argument("--r-scale", type=float, default=0.003)
     parser.add_argument("--output", type=Path, default=ROOT / "results/landing/landing_mission")
     args = parser.parse_args(argv)
 

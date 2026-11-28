@@ -19,6 +19,7 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 | transition objectives | `tools/transition_objectives.py` | `Jt` / `Jh` references, fixed-duration minimum `Js`, (x, H) figures, 3D poses |
 | five-leg cruise | `tools/pentagon_cruise.py` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
 | cruise-to-touchdown landing | `tools/landing_mission.py` | flat-mapped shallow-descent reference, discrete TVLQR tracking on the execution plant |
+| STL visuals | `tools/stl_visuals.py`, `tools/blender_render_scene.py` | Blender animation GIF and pose grid from `assets/model/DR-Tailsitter.stl` |
 | data | `data/model/aero_cfg2.json` | sine-fit coefficients, elevator table, alpha table |
 | model asset | `assets/model/DR-Tailsitter.stl` | binary STL, millimetres, 91,735 facets |
 
@@ -29,6 +30,7 @@ python -m venv .venv
 .venv/Scripts/pip install -e ".[dev,opt]"
 .venv/Scripts/python tools/pentagon_cruise.py --speed 18 --bank-max-deg 25
 .venv/Scripts/python tools/landing_mission.py --target-x 700
+.venv/Scripts/python tools/stl_visuals.py --scenario transition
 .venv/Scripts/python tools/transition_objectives.py --poses-3d \
     --output results/transition_objectives/objectives_three_way
 .venv/Scripts/python -m unittest discover -s tests -v
@@ -55,6 +57,7 @@ and the 41-point alpha table. Numeric values are unchanged from the MATLAB sourc
   the 3D airframe-pose figure (PDF/PNG).
 - `docs/figures/pentagon_cruise_20261128/`: five-leg cruise mission figure.
 - `docs/figures/landing_mission_20261128/`: landing trajectory, attitude and tracking figure.
+- `docs/figures/stl_transition_20261128/`: Blender-rendered transition GIF and airframe pose grid.
 - `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
 
 ## Limitations

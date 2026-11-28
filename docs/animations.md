@@ -1,29 +1,39 @@
 # Animations
 
-`assets/model/DR-Tailsitter.stl` is a binary STL (millimetres, 91,735 facets) prepared for Blender
-and MuJoCo playback of a saved trajectory trace.
+`assets/model/DR-Tailsitter.stl` is a binary STL (millimetres, 91,735 facets) used for Blender
+renderings of a saved trajectory.
 
-## Blender
+## Pipeline
 
-`bpy` reads binary STL directly:
+`tools/stl_visuals.py` prepares the pose data and drives Blender headless; the Blender side lives in
+`tools/blender_render_scene.py`.
 
-1. `bpy.ops.wm.stl_import(filepath="assets/model/DR-Tailsitter.stl")`
-2. scale the mesh by `0.001` (millimetres to metres) and parent it to an empty.
-3. for each trace frame set the empty location from `trace.x/y/z` and its rotation from heading,
-   pitch and bank (or a quaternion built from them).
-4. keyframe the empty, set the camera to track it, render with EEVEE to MP4 or a PNG sequence.
+```bash
+python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
+python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz
+```
 
-Trace files are the `.npz` written by `tools/pentagon_cruise.py` and
-`tools/transition_objectives.py`; playback never re-integrates the plant.
+Outputs:
 
-## MuJoCo
+- `transition_stl.gif` / `landing_stl.gif` - animated frames assembled with Pillow (default 15 fps).
+- `pose_grid.png` - six rendered poses along the run with time and pitch labels.
+- `frames/frame_XXX.png` - individual Blender renders.
+- `scene.json` - the exact poses fed to Blender (reproducible without rerunning the plant).
 
-Compile a minimal MJCF whose body carries `<geom type="mesh" file="DR-Tailsitter.stl"/>` plus an
-`<inertial>` block, then replay `qpos` per frame (`mujoco.mj_forward` plus `mujoco.Renderer`, or
-the interactive viewer). The STL has no collision semantics; treat it as visual-only unless a
-collision hull is supplied.
+Requirements: Blender 4.2+ (tested with 5.2 LTS). Pass `--blender` or set `BLENDER_EXE` if it is not
+found in `C:\Program Files\Blender Foundation`. Rendering uses the Workbench engine with flat
+shading, so no GPU is required and no materials are baked.
 
-## Status
+## Frame conventions
 
-The animation scripts are not included yet; this document records the intended layout and the model
-facts (units, facet count) they depend on.
+- STL is imported at `0.001` scale (millimetres to metres).
+- The mesh is parented to an empty whose pose is `(x, 0, z)` plus pitch; the optional `--nose-axis`
+  flag (`+y` default, `-y`, `+x`, `-x`) selects which model axis points forward.
+- `z` is altitude relative to the lowest point of the run, so the aircraft lands on the ground plane
+  used by the scene.
+- The camera is a 3/4 follow view (orthographic, 9 m) so the airframe keeps a constant on-screen size.
+
+## Notes
+
+The STL has no collision semantics and is not a validated inertial model. The Blender scene is a
+visualisation only: it replays the saved trace and never re-integrates the plant.

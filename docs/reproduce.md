@@ -19,6 +19,9 @@ python -m venv .venv && .venv/Scripts/pip install -e ".[dev,opt]"
 .venv/Scripts/python tools/landing_mission.py --target-x 700 --h-target 1.0 \
     --output results/landing/landing_mission
 
+.venv/Scripts/python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
+    # needs Blender 4.2+ (or --blender / BLENDER_EXE)
+
 # tests
 .venv/Scripts/python -m unittest discover -s tests -v
 ```

@@ -15,3 +15,6 @@
 8. **No vertical hover capture.** The alpha domain keeps `theta - gamma` below 90 deg, so a
    tailsitter vertical landing (gamma = 90 deg) cannot be represented; the landing mission
    is a shallow forward touchdown with residual speed.
+
+9. **STL orientation depends on the model axis.** `tools/stl_visuals.py --nose-axis` selects the
+   forward axis; the default `+y` matches the shipped asset but must be re-checked for another mesh.

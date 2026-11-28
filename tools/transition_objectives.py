@@ -321,7 +321,7 @@ def draw_poses_3d(rows, output, count=7, icon_half_span_pt=4.6):
                 continue
             ax.add_artist(_aircraft_icon(ax, (a[0], a[1]), rotation, direction, icon_half_span_pt, colours))
 
-    cax = fig.add_axes((0.36, 0.902, 0.28, 0.012))
+    cax = fig.add_axes((0.36, 0.897, 0.28, 0.011))
     bar = fig.colorbar(track, cax=cax, orientation="horizontal")
     bar.set_label("空速 V (m/s)", fontsize=6.4, labelpad=2)
     bar.ax.tick_params(labelsize=5.6, length=2.2, pad=1)
@@ -365,9 +365,9 @@ def draw(rows, output, min_snap=None):
         "pdf.fonttype": 42,
     })
     names = [(row["key"], row["label"], row) for row in rows]
-    fig = plt.figure(figsize=(7.4, 5.4))
+    fig = plt.figure(figsize=(7.4, 5.8))
     grid = fig.add_gridspec(2, 3, height_ratios=(1.0, 0.92), left=0.075, right=0.985,
-                            top=0.895, bottom=0.10, wspace=0.28, hspace=0.34)
+                            top=0.855, bottom=0.095, wspace=0.30, hspace=0.42)
     speeds = np.concatenate([r["speed"] for _, _, r in names])
     norm = Normalize(float(speeds.min()), float(speeds.max()))
     cmap = plt.get_cmap("Blues")

@@ -230,9 +230,9 @@ def figures(run, output, trim=None):
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    fig = plt.figure(figsize=(7.4, 5.4))
-    grid = fig.add_gridspec(2, 2, left=0.075, right=0.975, top=0.87, bottom=0.09,
-                            wspace=0.26, hspace=0.36)
+    fig = plt.figure(figsize=(7.4, 5.8))
+    grid = fig.add_gridspec(2, 2, left=0.075, right=0.975, top=0.845, bottom=0.085,
+                            wspace=0.28, hspace=0.42)
     ax3 = fig.add_subplot(grid[0, :], projection="3d", computed_zorder=False)
     position = np.column_stack((trace["x"], trace["y"], trace["z"]))
     segments = np.stack((position[:-1], position[1:]), axis=1)
@@ -272,7 +272,7 @@ def figures(run, output, trim=None):
         lateral = np.array([c[0] - a[0], c[1] - a[1]])
         if np.linalg.norm(direction) > 0 and np.linalg.norm(lateral) > 0:
             ax3.add_artist(_aircraft_icon(ax3, (a[0], a[1]), direction, lateral, 5.0))
-    cax = fig.add_axes((0.34, 0.905, 0.32, 0.012))
+    cax = fig.add_axes((0.34, 0.897, 0.32, 0.011))
     bar = fig.colorbar(track, cax=cax, orientation="horizontal")
     bar.set_label("空速 V (m/s)", fontsize=6.4, labelpad=2)
     bar.ax.tick_params(labelsize=5.6, length=2.2, pad=1)
@@ -302,12 +302,12 @@ def figures(run, output, trim=None):
     ax_hist2.plot(trace["time"], trace["speed"], color=COL["alt"], lw=0.9, alpha=0.75)
     ax_hist2.set_ylabel("空速 V (m/s)", fontsize=6.4)
 
-    fig.suptitle("尾座式五边航线闭环巡航（降阶）", fontsize=10.5, weight="bold", y=0.972)
+    fig.suptitle("尾座式五边航线闭环巡航（降阶）", fontsize=10.5, weight="bold", y=0.985)
     subtitle = (f"巡航 {run['speed_cmd']:.1f} m/s · 横滚限 {run['bank_max_deg']:.0f}° · "
                 f"转弯半径 {run['turn_radius']:.1f} m · 航段数 {len(run['waypoints']) - 1}")
     if trim is not None:
         subtitle += f" · 配平 T={trim.get('thrust_N', float('nan')):.1f} N, θ={math.degrees(trim.get('theta_rad', 0.0)):.1f}°"
-    fig.text(0.5, 0.936, subtitle, ha="center", fontsize=6.4, color=MUTED)
+    fig.text(0.5, 0.949, subtitle, ha="center", fontsize=6.4, color=MUTED)
     for suffix, kwargs in (("png", dict(dpi=300)), ("pdf", {}), ("svg", {})):
         fig.savefig(output.with_suffix("." + suffix), **kwargs)
     plt.close(fig)
