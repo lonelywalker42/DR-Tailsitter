@@ -647,7 +647,8 @@ class DirectTranscription:
         """Equality impl."""
         z, ell, tf_s, reference = self.candidate(q)
         if self._parameterization == "flat_spline":
-            terminal_height = [(float(z[-1, 1]) - float(self.config.initial_height_m)) / 100.0]                 if self.config.enforce_terminal_height else []
+            target = self.config.terminal_height_target_m if self.config.terminal_height_target_m is not None else self.config.initial_height_m
+            terminal_height = [(float(z[-1, 1]) - float(target)) / 100.0] if self.config.enforce_terminal_height else []
             fixed_time = [] if self.config.fixed_transition_time_s is None else [
                 tf_s - float(self.config.fixed_transition_time_s)
             ]

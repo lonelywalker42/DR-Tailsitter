@@ -73,6 +73,7 @@ class OCPConfig:
     tf_min_s: float = 6.0
     tf_max_s: float = 24.0
     initial_height_m: float = 50.0
+    terminal_height_target_m: float | None = None  # None: terminal height equals initial_height_m
     minimum_height_m: float = 20.0
     maximum_climb_m: float | None = 5.0  # None: no height ceiling (only the lower bound and terminal height remain)
     # Height task switches. True keeps the historical task (floor/ceiling path rows and H(Tf)=H0);
@@ -207,6 +208,8 @@ class OCPConfig:
             raise ValueError("pitch_variation_max_deg must be positive")
         if not float(self.pitch_variation_smooth_degps) > 0:
             raise ValueError("pitch_variation_smooth_degps must be positive")
+        if self.terminal_height_target_m is not None and not math.isfinite(float(self.terminal_height_target_m)):
+            raise ValueError("terminal_height_target_m must be finite when set")
         for name in ("enforce_height_bounds", "enforce_terminal_height"):
             if not isinstance(getattr(self, name), bool):
                 raise ValueError(f"{name} must be bool")
@@ -266,6 +269,7 @@ class OCPConfig:
             "maximum_climb_m": None if self.maximum_climb_m is None else float(self.maximum_climb_m),
             "enforce_height_bounds": bool(self.enforce_height_bounds),
             "enforce_terminal_height": bool(self.enforce_terminal_height),
+            "terminal_height_target_m": None if self.terminal_height_target_m is None else float(self.terminal_height_target_m),
             "state_bound_mode": str(self.state_bound_mode),
             "maximum_speed_mps": float(self.maximum_speed_mps),
             "theta_min_deg": None if self.theta_min_deg is None else float(self.theta_min_deg),

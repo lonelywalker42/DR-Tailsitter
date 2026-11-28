@@ -321,7 +321,8 @@ def task_contract_audit(
     absolute_check("initial_position_x_m", float(start_sample["px_m"]), 0.0, position_tolerance_m, "m")
     absolute_check("initial_height_m", float(start_sample["h_m"]), float(config.initial_height_m), height_tolerance_m, "m")
     if config.enforce_terminal_height:
-        absolute_check("terminal_height_m", float(end_sample["h_m"]), float(config.initial_height_m), height_tolerance_m, "m")
+        target = config.terminal_height_target_m if config.terminal_height_target_m is not None else config.initial_height_m
+        absolute_check("terminal_height_m", float(end_sample["h_m"]), float(target), height_tolerance_m, "m")
     lower_bound_check("terminal_position_x_m", float(end_sample["px_m"]), float(config.terminal_px_min_m), position_tolerance_m, "m")
     checks["reference_direction"] = {
         "actual": str(reference.direction), "expected": str(config.direction), "unit": "label",

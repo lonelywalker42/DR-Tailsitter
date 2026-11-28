@@ -6,3 +6,6 @@ __pycache__/
 results/
 *.tiff
 *.egg-info/
+
+.venv*/
+

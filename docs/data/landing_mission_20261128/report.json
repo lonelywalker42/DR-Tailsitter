@@ -1,0 +1,34 @@
+{
+ "scenario": "cruise-to-touchdown, longitudinal plane",
+ "reference": "TVLQR tracks a flat-mapped shallow-descent reference (complete inverse)",
+ "duration_s": 56.36478825692981,
+ "target_xy": [
+  700.0,
+  1.0
+ ],
+ "touchdown_xy": [
+  672.895484301192,
+  0.9998756730207213
+ ],
+ "touchdown_miss_m": 27.104515699093113,
+ "reference_repaired_nodes": 0,
+ "perturbation": [
+  0.5,
+  -0.008726646259971648,
+  0.017453292519943295,
+  0.01,
+  0.0,
+  0.0
+ ],
+ "final_error": {
+  "V": 3.448405045958225e-07,
+  "gamma_deg": 6.044925595551017e-07,
+  "theta_deg": 5.862617831243802e-07
+ },
+ "max_abs_error": {
+  "V": 1.1266650189240828,
+  "gamma_deg": 1.5075772363460374,
+  "theta_deg": 2.2687565320040832
+ },
+ "note": "The plant has no lateral aerodynamics and the alpha domain excludes a vertical hover capture."
+}

@@ -91,10 +91,3 @@ def reference_context(config, name, root=None):
     return physics, restore_reference(load_config(root/config['reference_directory']/(name+'.json')), physics)
 
 
-def tail_reference_context(model_source, name, root=None):
-    """reference_context for a model-source JSON file, with the reference extended by its audited trim tail."""
-    from experiments.config import load_config
-    from recovery.tubes import with_trim_tail
-    root = Path(__file__).resolve().parents[1] if root is None else Path(root)
-    physics, reference = reference_context(load_config(root/model_source), name, root)
-    return physics, with_trim_tail(physics, reference)

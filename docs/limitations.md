@@ -12,3 +12,6 @@
 5. **No wind, gusts, sensor noise or navigation error** in the cruise demo.
 6. **Right-censored radii** mean "still feasible at the query radius", not the true reserve radius.
 7. **The STL is a visual asset.** It is not a validated structural or inertial model.
+8. **No vertical hover capture.** The alpha domain keeps `theta - gamma` below 90 deg, so a
+   tailsitter vertical landing (gamma = 90 deg) cannot be represented; the landing mission
+   is a shallow forward touchdown with residual speed.

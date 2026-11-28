@@ -16,6 +16,9 @@ python -m venv .venv && .venv/Scripts/pip install -e ".[dev,opt]"
     --snap-duration 2.6476277667442987 \
     --output results/transition_objectives/objectives_three_way_T2648
 
+.venv/Scripts/python tools/landing_mission.py --target-x 700 --h-target 1.0 \
+    --output results/landing/landing_mission
+
 # tests
 .venv/Scripts/python -m unittest discover -s tests -v
 ```
@@ -29,3 +32,6 @@ Expected reference numbers (80 N thrust limit, forward direction):
 | minimum snap at 2.648 s | 2.647628 | 1.498 | 9,289 |
 
 Five-leg cruise: lap 152.58 s, maximum cross-track 8.45 m, final position within 0.4 m of the start.
+
+Landing: 56.36 s reference, touchdown 672.9 m / 1.00 m (27.1 m short of the 700 m station),
+maximum tracking errors 1.13 m/s in V, 1.51 deg in gamma, 2.27 deg in theta.

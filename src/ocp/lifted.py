@@ -271,7 +271,8 @@ class LiftedFlatOCP:
             add('height_upper', cfg.maximum_height_limit_m-heights)
         add('horizontal_progress', px_end-float(cfg.terminal_px_min_m))
         if cfg.enforce_terminal_height:
-            equality.append((heights[-1]-h0)/100.0)
+            target = cfg.terminal_height_target_m if cfg.terminal_height_target_m is not None else cfg.initial_height_m
+            equality.append((heights[-1]-float(target))/100.0)
             eq_names.append('terminal_height')
 
         if cfg.objective_kind == 'shortest_time':
