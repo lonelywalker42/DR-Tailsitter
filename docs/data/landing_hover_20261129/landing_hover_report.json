@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "status": "Solve_Succeeded",
+  "success": true,
+  "iterations": 127,
+  "wall_s": 36.467167500406504,
+  "max_constraint_violation": 6.433463076766538e-10,
+  "repaired_nodes": 47,
+  "duration": 60.0,
+  "terminal": {
+   "V": 0.5,
+   "gamma_deg": 90.0,
+   "theta_deg": 89.99571619962188,
+   "h": 1.000000000321684,
+   "x": 620.0
+  }
+ },
+ "gate_index": 1200,
+ "gate_t": 60.0,
+ "gate_h": 1.000000000321684,
+ "tracking": {
+  "max_V": 0.4989827776006983,
+  "max_theta_deg": 1.6391327438408425,
+  "gate_xy": [
+   621.0743023638938,
+   0.6817615072553219
+  ]
+ }
+}

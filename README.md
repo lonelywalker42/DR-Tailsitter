@@ -20,6 +20,7 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 | five-leg cruise | `tools/pentagon_cruise.py` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
 | cruise-to-touchdown landing | `tools/landing_mission.py` | flat-mapped shallow-descent reference, discrete TVLQR tracking on the execution plant |
 | STL visuals | `tools/stl_visuals.py`, `tools/blender_render_scene.py` | Blender animation GIF and pose grid from `assets/model/DR-Tailsitter.stl` |
+| hover landing | `tools/landing_hover.py` | OCP reference with terminal theta = 90 deg, 200 Hz TVLQR tracking, STL-silhouette pose figure and GIF |
 | data | `data/model/aero_cfg2.json` | sine-fit coefficients, elevator table, alpha table |
 | model asset | `assets/model/DR-Tailsitter.stl` | binary STL, millimetres, 91,735 facets |
 
@@ -31,6 +32,7 @@ python -m venv .venv
 .venv/Scripts/python tools/pentagon_cruise.py --speed 18 --bank-max-deg 25
 .venv/Scripts/python tools/landing_mission.py --target-x 700
 .venv/Scripts/python tools/stl_visuals.py --scenario transition
+.venv/Scripts/python tools/landing_hover.py --target-x 620 --duration 60
 .venv/Scripts/python tools/transition_objectives.py --poses-3d \
     --output results/transition_objectives/objectives_three_way
 .venv/Scripts/python -m unittest discover -s tests -v
@@ -60,6 +62,8 @@ and the 41-point alpha table. Numeric values are unchanged from the MATLAB sourc
 - `docs/figures/stl_transition_20261128/`: Blender-rendered transition GIF and airframe pose grid.
 - `docs/figures/landing_mission_20261128/`: landing STL animation, landing pose grid and the
   actual-track attitude figure.
+- `docs/figures/landing_hover_20261129/`: hover-landing pose figure with the STL silhouette,
+  the animated GIF of that panel, and the Blender render of the same plan.
 - `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
 
 ## Limitations

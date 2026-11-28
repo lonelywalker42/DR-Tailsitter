@@ -22,6 +22,9 @@ python -m venv .venv && .venv/Scripts/pip install -e ".[dev,opt]"
 .venv/Scripts/python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
     # needs Blender 4.2+ (or --blender / BLENDER_EXE)
 
+.venv/Scripts/python tools/landing_hover.py --target-x 620 --duration 60
+    # OCP solve + 200 Hz TVLQR + STL-silhouette figure and GIF
+
 # tests
 .venv/Scripts/python -m unittest discover -s tests -v
 ```

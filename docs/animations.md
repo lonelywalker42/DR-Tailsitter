@@ -11,6 +11,7 @@ renderings of a saved trajectory.
 ```bash
 python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
 python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz --outdir results/stl_visuals_landing
+python tools/stl_visuals.py --scenario landing --trace results/landing_hover/landing_hover_trace.npz --outdir results/stl_visuals_hover
 ```
 
 Outputs:
