@@ -1,0 +1,68 @@
+{
+ "inputs": {
+  "bundle": "docs\\data\\landing_manuscript_20261129\\landing_profiles_v2.npz",
+  "stl": "D:\\CodexWork\\dr-tailsitter\\assets\\model\\DR-Tailsitter.stl"
+ },
+ "plans": {
+  "figure": "landing_plans",
+  "groups": {
+   "hover": {
+    "target": [
+     620.0,
+     1.0
+    ],
+    "min_h": -14.512920103073256,
+    "end_theta_deg": 89.99571619962188
+   },
+   "floor": {
+    "target": [
+     620.0,
+     2.0
+    ],
+    "min_h": -0.01669770576108931,
+    "end_theta_deg": 89.99571619962188
+   },
+   "unconstrained_seed": {
+    "target": [
+     620.0,
+     2.0
+    ],
+    "min_h": -13.5636014556084
+   }
+  }
+ },
+ "tracking": {
+  "figure": "landing_tracking",
+  "panels": {
+   "hover": {
+    "covered_s": 59.995000000000005,
+    "end_reference": [
+     620.0,
+     0.9975000003216813
+    ],
+    "end_actual": [
+     621.0743023638938,
+     0.6817615072553219
+    ],
+    "end_miss_m": 1.119739418378967
+   },
+   "floor": {
+    "covered_s": 32.595,
+    "end_reference": [
+     607.8714273421482,
+     6.05493182880324
+    ],
+    "end_actual": [
+     609.2813064587535,
+     4.578271055158332
+    ],
+    "end_miss_m": 2.0416381079568016
+   }
+  }
+ },
+ "animation": {
+  "gif": "D:\\CodexWork\\dr-tailsitter\\results\\landing_manuscript\\landing_groups.gif",
+  "frames": 60,
+  "size_bytes": 386360
+ }
+}

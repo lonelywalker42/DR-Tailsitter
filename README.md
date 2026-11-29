@@ -68,7 +68,11 @@ and the 41-point alpha table. Numeric values are unchanged from the MATLAB sourc
   the animated GIF of that panel, and the Blender render of the same plan.
 - `docs/figures/landing_floor_compare_20261129/`: unconstrained vs H>0 trajectories and the
   two fixed-camera Blender animations.
+- `docs/figures/landing_manuscript_20261129/`: optimised landing trajectories and the TVLQR
+  tracking of both groups with full-STL pose icons, plus the two-group side-by-side GIF.
 - `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
+- `docs/reports/landing_manuscript_20261129.md`: landing groups, tracking metrics and the
+  executable-domain limit that stops the floor group at the 6 m gate.
 
 ## Limitations
 
