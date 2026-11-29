@@ -66,24 +66,50 @@ def build_scene(data):
     scene.world = world
 
     # ground
-    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 0, 0))
+    ground_size = float(data.get("ground_size", 120.0))
+    bpy.ops.mesh.primitive_plane_add(size=ground_size, location=(0, 0, 0))
     ground = bpy.context.object
     ground.data.materials.append(make_material("ground", (0.82, 0.85, 0.88, 1.0)))
     ground.color = (0.78, 0.81, 0.84, 1.0)
 
-    # trajectory curve
-    curve = bpy.data.curves.new("trajectory", "CURVE")
-    curve.dimensions = "3D"
-    curve.bevel_depth = 0.035
-    spline = curve.splines.new("POLY")
-    points = data["trajectory"]
-    spline.points.add(len(points) - 1)
-    for index, (x, z) in enumerate(points):
-        spline.points[index].co = (x, 0.0, z, 1.0)
-    obj = bpy.data.objects.new("trajectory", curve)
-    bpy.context.collection.objects.link(obj)
-    obj.data.materials.append(make_material("trail", (0.10, 0.45, 0.55, 1.0), emission=0.6))
-    obj.color = (0.08, 0.42, 0.52, 1.0)
+    # optional touchdown target marker
+    target = data.get("target")
+    if target is not None:
+        tx, tz = float(target[0]), float(target[1] if len(target) > 1 else 0.0)
+        radius = float(data.get("target_radius", 6.0))
+        bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=0.4,
+                                            location=(tx, 0.0, max(0.0, tz) + 0.2))
+        pad = bpy.context.object
+        pad.name = "target_pad"
+        pad.data.materials.append(make_material("target_pad", (0.42, 0.20, 0.58, 1.0), emission=1.0))
+        pad.color = (0.42, 0.20, 0.58, 1.0)
+        bpy.ops.mesh.primitive_cylinder_add(radius=radius * 1.6, depth=0.12,
+                                            location=(tx, 0.0, max(0.0, tz) + 0.06))
+        ring = bpy.context.object
+        ring.name = "target_ring"
+        ring.data.materials.append(make_material("target_ring", (0.86, 0.88, 0.90, 1.0)))
+        ring.color = (0.86, 0.88, 0.90, 1.0)
+
+    def add_curve(name, points, radius, rgba, emission):
+        curve_data = bpy.data.curves.new(name, "CURVE")
+        curve_data.dimensions = "3D"
+        curve_data.bevel_depth = radius
+        spline = curve_data.splines.new("POLY")
+        spline.points.add(len(points) - 1)
+        for index, (x, z) in enumerate(points):
+            spline.points[index].co = (x, 0.0, z, 1.0)
+        curve_object = bpy.data.objects.new(name, curve_data)
+        bpy.context.collection.objects.link(curve_object)
+        curve_object.data.materials.append(make_material(name, rgba, emission=emission))
+        curve_object.color = rgba
+        return curve_object
+
+    # reference trail (optional) and flown trajectory
+    if data.get("trail2"):
+        add_curve("reference", data["trail2"], 0.02 * float(data.get("trail2_scale", 1.0)),
+                  (0.20, 0.55, 0.52, 1.0), 0.3)
+    trail = add_curve("trajectory", data["trajectory"],
+                      0.035 * float(data.get("trail_scale", 1.0)), (0.08, 0.42, 0.52, 1.0), 0.6)
 
     # airframe
     mesh = import_airframe(data["airframe"], data.get("airframe_scale", 1.0))
@@ -163,3 +189,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

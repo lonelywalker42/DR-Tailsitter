@@ -70,9 +70,12 @@ and the 41-point alpha table. Numeric values are unchanged from the MATLAB sourc
   two fixed-camera Blender animations.
 - `docs/figures/landing_manuscript_20261129/`: optimised landing trajectories and the TVLQR
   tracking of both groups with full-STL pose icons, plus the two-group side-by-side GIF.
+- `docs/figures/landing_vertical_blender_20261129/`: Blender landing scene (ground plane, touchdown
+  pad, reference curve) rendered per group and side by side, with 3x2 pose contact sheets.
 - `docs/reports/objectives_and_cruise_20261128.md`: numbers, limits and reproduction commands.
 - `docs/reports/landing_manuscript_20261129.md`: landing groups, tracking metrics and the
   executable-domain limit that stops the floor group at the 6 m gate.
+- `docs/reports/landing_vertical_blender_20261129.md`: Blender scene construction and reproduction.
 
 ## Limitations
 
@@ -83,3 +86,4 @@ the full acceptance audit, and aerodynamic data that must be re-identified for a
 ## License
 
 Apache-2.0. See `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+
