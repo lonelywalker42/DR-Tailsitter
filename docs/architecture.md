@@ -22,4 +22,4 @@ The historical top-level core packages are not relocated in this change: their i
 
 ## Tests
 
-`python -m unittest discover -s tests -v` discovers original regressions and the new unit/numerical subpackages. CLI help and legacy import identity are tested without invoking long optimization or Blender. CI is a software regression check, not a flight-validation claim.
+`python -m unittest discover -s tests -v` discovers original regressions and the new unit/numerical/integration subpackages. CLI help, legacy import identity, Riccati and spline endpoint regressions, generated cruise/landing/transition artifacts, and archived scene JSON regeneration are tested without invoking long optimization or Blender. CI is a software regression check, not a flight-validation claim.
