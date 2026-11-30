@@ -7,7 +7,7 @@ projected 3-D anchors along each trajectory and writes the figure set used in th
 Inputs are the NPZ bundles under ``docs/data/landing_manuscript_20261129`` (or any archive with the
 same keys):
 
-    python tools/landing_manuscript_figures.py \
+    python -m dr_tailsitter landing-manuscript-figures \
         --bundle docs/data/landing_manuscript_20261129/landing_profiles_v2.npz \
         --outdir results/landing_manuscript --frames 60
 """

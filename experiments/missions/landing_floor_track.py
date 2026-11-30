@@ -1,11 +1,11 @@
 """TVLQR tracking of the floor-constrained vertical landing plan.
 
-The floor plan (``H >= 0``) from ``tools/landing_floor_compare.py`` had no closed-loop record, so
+The floor plan (``H >= 0``) from ``python -m dr_tailsitter landing-floor-compare`` had no closed-loop record, so
 this tool rebuilds the baseline and floor plans with the same backward contract, keeps the full
 continuous reference (states, commands, derivatives) and tracks each plan on the six-state
-execution plant with the same discrete TVLQR gains used by ``tools/landing_hover.py``.
+execution plant with the same discrete TVLQR gains used by ``python -m dr_tailsitter landing-hover``.
 
-    python tools/landing_floor_track.py --target-x 620 --target-h 2.0 --floor-h 0.0
+    python -m dr_tailsitter landing-floor-track --target-x 620 --target-h 2.0 --floor-h 0.0
 
 Outputs ``results/landing_floor_track``: plans and traces as NPZ, a report, and a two-panel figure.
 """
@@ -30,7 +30,7 @@ TABLE_KEYS = ("px_m", "h_m", "V_mps", "gamma_rad", "theta_rad", "q_radps", "thru
 def reference_table(physics, cfg, data, q, *, samples=1201):
     """Continuous reference with states, commands and their derivatives."""
     from experiments.config import make_demand
-    from ocp.transcription import DirectTranscription
+    from dr_tailsitter.ocp.transcription import DirectTranscription
 
     reference = DirectTranscription(physics, make_demand(data), cfg).reference_from_q(
         q, planner_status="landing_floor_track", evaluate_inverse=True, metadata={})
@@ -64,7 +64,7 @@ def main(argv=None):
 
     from experiments.common import read_json
     from experiments.config import load_config, make_physics
-    from execution.landing import track
+    from dr_tailsitter.execution.landing import track
 
     case = read_json(CASE)
     stage = case["stages"][-1]

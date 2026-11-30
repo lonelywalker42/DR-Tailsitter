@@ -16,5 +16,5 @@
    tailsitter vertical landing (gamma = 90 deg) cannot be represented; the landing mission
    is a shallow forward touchdown with residual speed.
 
-9. **STL orientation depends on the model axis.** `tools/stl_visuals.py --nose-axis` selects the
+9. **STL orientation depends on the model axis.** `python -m dr_tailsitter stl-visuals --nose-axis` selects the
    forward axis; the default `cad` matches the shipped asset (nose -Z, span +X) but must be re-checked for another mesh.

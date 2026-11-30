@@ -15,7 +15,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from reference.initialization import warm_start_from_reference  # noqa: F401  (re-exported)
+from dr_tailsitter.reference.initialization import warm_start_from_reference  # noqa: F401  (re-exported)
 
 
 def plain(value):
@@ -40,8 +40,8 @@ def save(path, value):
 
 def restore_reference(payload, physics):
     """允许保存的 OCP 候选作为参考输入，求解终态另外保留。"""
-    from reference.flat_spline import FlatSplineTrajectory
-    from reference.path import build_reference_path
+    from dr_tailsitter.reference.flat_spline import FlatSplineTrajectory
+    from dr_tailsitter.reference.path import build_reference_path
     source = payload.get("result", payload)
     data = source.get("reference", source)
     if not data or "times_s" not in data:
@@ -64,8 +64,8 @@ def reconstruct_reference_payload(
     evaluate_inverse: bool = True,
 ) -> Any:
     """Rebuild a reference path from a saved reference payload."""
-    from reference.flat_spline import FlatSplineTrajectory
-    from reference.path import build_reference_path
+    from dr_tailsitter.reference.flat_spline import FlatSplineTrajectory
+    from dr_tailsitter.reference.path import build_reference_path
 
     flat_data = data.get("continuous_flat_path")
     flat_path = None if flat_data is None else FlatSplineTrajectory.from_dict(dict(flat_data))

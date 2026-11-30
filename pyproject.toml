@@ -22,6 +22,8 @@ dev = ["pytest>=7", "ruff>=0.4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["dr_tailsitter", "dr_tailsitter.*"]
+namespaces = false
 
 [tool.ruff]
 line-length = 120

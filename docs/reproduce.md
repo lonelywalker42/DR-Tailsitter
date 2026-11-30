@@ -4,28 +4,28 @@
 python -m venv .venv && .venv/Scripts/pip install -e ".[dev,opt]"
 
 # five-leg cruise (reduced order, 18 m/s, 25 deg bank limit)
-.venv/Scripts/python tools/pentagon_cruise.py --speed 18 --bank-max-deg 25 \
+.venv/Scripts/python -m dr_tailsitter pentagon-cruise --speed 18 --bank-max-deg 25 \
     --output results/cruise/pentagon_cruise
 
 # minimum-time and minimum-height trajectories + 3D pose figure
-.venv/Scripts/python tools/transition_objectives.py --poses-3d \
+.venv/Scripts/python -m dr_tailsitter transition-objectives --poses-3d \
     --output results/transition_objectives/objectives_three_way
 
 # fixed-duration minimum snap (needs casadi + ipopt)
-.venv/Scripts/python tools/transition_objectives.py --solve-snap --poses-3d \
+.venv/Scripts/python -m dr_tailsitter transition-objectives --solve-snap --poses-3d \
     --snap-duration 2.6476277667442987 \
     --output results/transition_objectives/objectives_three_way_T2648
 
-.venv/Scripts/python tools/landing_mission.py --target-x 700 --h-target 1.0 \
+.venv/Scripts/python -m dr_tailsitter landing-mission --target-x 700 --h-target 1.0 \
     --output results/landing/landing_mission
 
-.venv/Scripts/python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
+.venv/Scripts/python -m dr_tailsitter stl-visuals --scenario transition --outdir results/stl_visuals
     # needs Blender 4.2+ (or --blender / BLENDER_EXE)
 
-.venv/Scripts/python tools/landing_hover.py --target-x 620 --duration 60
+.venv/Scripts/python -m dr_tailsitter landing-hover --target-x 620 --duration 60
     # OCP solve + 200 Hz TVLQR + STL-silhouette figure and GIF
 
-.venv/Scripts/python tools/landing_floor_compare.py --target-x 620 --target-h 2.0 --floor-h 0.0
+.venv/Scripts/python -m dr_tailsitter landing-floor-compare --target-x 620 --target-h 2.0 --floor-h 0.0
 
 # tests
 .venv/Scripts/python -m unittest discover -s tests -v
@@ -58,4 +58,4 @@ python -m dr_tailsitter landing-vertical-scene --no-render
 python -m unittest discover -s tests -v
 ```
 
-Each original `tools/` entry point maps to the same command name with hyphens instead of underscores (except the Blender-side renderer, which must run inside Blender). For the capability study, use `python -m dr_tailsitter capability run --config configs/studies/capability/20261127-lf-dtc-80N.json`. Archived inputs and output locations are unchanged; see [architecture](architecture.md).
+Historical reports retain their original commands and source paths for provenance. To run those experiments on the current checkout, replace `python tools/<name>.py` with `python -m dr_tailsitter <name-with-hyphens>`; the old forwarding scripts no longer exist. The exception is `tools/blender_render_scene.py`, which runs inside Blender. Historical `src/<core-package>/` references now map to `src/dr_tailsitter/<core-package>/`. For the capability study, use `python -m dr_tailsitter capability run --config configs/studies/capability/20261127-lf-dtc-80N.json`. Archived inputs and output locations are unchanged; see [architecture](architecture.md).

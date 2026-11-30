@@ -69,9 +69,9 @@ def analytic_checks():
 
 def objective_expression(lifted, order=26):
     import casadi as ca
-    from reference.flat_spline import (GAMMA_FREE_SCALE, TIME_DECISION_SCALE, VELOCITY_FREE_SCALE,
+    from dr_tailsitter.reference.flat_spline import (GAMMA_FREE_SCALE, TIME_DECISION_SCALE, VELOCITY_FREE_SCALE,
                                        basis_matrix, endpoint_elimination)
-    from ocp.lifted import height_integral_expression
+    from dr_tailsitter.ocp.lifted import height_integral_expression
     config = lifted.cfg
     intervals, nf = config.spline_intervals, lifted.nf
     decision = lifted._nlp["x"]

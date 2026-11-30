@@ -4,7 +4,7 @@ Builds one Blender scene per landing group (hover and floor-constrained), render
 flying the closed-loop trace over a ground plane with the touchdown pad marked, then composes
 per-group GIFs and a side-by-side GIF for the two groups.
 
-    python tools/landing_vertical_scene.py \
+    python -m dr_tailsitter landing-vertical-scene \
         --bundle docs/data/landing_manuscript_20261129/landing_profiles_v2.npz \
         --outdir results/landing_vertical_blender --frames 36
 

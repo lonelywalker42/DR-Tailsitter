@@ -5,14 +5,14 @@ renderings of a saved trajectory.
 
 ## Pipeline
 
-`tools/stl_visuals.py` prepares the pose data and drives Blender headless; the Blender side lives in
+`python -m dr_tailsitter stl-visuals` prepares the pose data and drives Blender headless; the Blender side lives in
 `tools/blender_render_scene.py`.
 
 ```bash
-python tools/stl_visuals.py --scenario transition --outdir results/stl_visuals
-python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz --outdir results/stl_visuals_landing
-python tools/stl_visuals.py --scenario landing --trace results/landing_hover/landing_hover_trace.npz --outdir results/stl_visuals_hover
-python tools/stl_visuals.py --scenario landing --trace results/landing_floor_compare/floor_plan.npz --camera fixed --outdir results/stl_visuals_floor_cap
+python -m dr_tailsitter stl-visuals --scenario transition --outdir results/stl_visuals
+python -m dr_tailsitter stl-visuals --scenario landing --trace results/landing/landing_mission.npz --outdir results/stl_visuals_landing
+python -m dr_tailsitter stl-visuals --scenario landing --trace results/landing_hover/landing_hover_trace.npz --outdir results/stl_visuals_hover
+python -m dr_tailsitter stl-visuals --scenario landing --trace results/landing_floor_compare/floor_plan.npz --camera fixed --outdir results/stl_visuals_floor_cap
 ```
 
 Outputs:

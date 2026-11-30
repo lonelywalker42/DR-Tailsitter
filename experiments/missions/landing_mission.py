@@ -10,7 +10,7 @@ The model has no lateral aerodynamics and no vertical-hover capability inside it
 (H = 90 deg would need alpha near 180 deg), so the touchdown is a shallow forward landing, not a
 vertical hover capture. See docs/limitations.md.
 
-    python tools/landing_mission.py --target-x 700
+    python -m dr_tailsitter landing-mission --target-x 700
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import numpy as np
 from dr_tailsitter.paths import ROOT
 
 from dr_tailsitter.missions.landing import smoothstep, derivatives, build_profile, solve_duration, build_reference, landing_table
-from execution.landing import tvlqr_gains, rollout
+from dr_tailsitter.execution.landing import tvlqr_gains, rollout
 from dr_tailsitter.visualization.landing import INK, MUTED, COL, draw, draw_attitudes
 
 def main(argv=None):

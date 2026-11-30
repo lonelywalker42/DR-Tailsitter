@@ -13,7 +13,7 @@ def solve_plan(physics, *, floor, target_h, q0, duration=60.0):
 
     from experiments.common import read_json
     from experiments.config import load_config, make_ocp_config
-    from ocp.lifted import LiftedFlatOCP
+    from dr_tailsitter.ocp.lifted import LiftedFlatOCP
     from experiments.studies.objectives_thrust_transition_20261126.snap import objective_expression
 
     case = read_json(CASE)

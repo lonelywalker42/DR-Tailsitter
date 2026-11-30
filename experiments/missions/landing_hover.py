@@ -9,7 +9,7 @@ the tracking envelope and is reported as such.
 Outputs: pose figure with the STL side silhouette overlaid on the (x, H) trajectory, an animated GIF
 of the same panel, the tracked trace and a report.
 
-    python tools/landing_hover.py --target-x 620 --duration 60
+    python -m dr_tailsitter landing-hover --target-x 620 --duration 60
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import numpy as np
 
 from dr_tailsitter.paths import ROOT
 
-from execution.landing import track
+from dr_tailsitter.execution.landing import track
 from dr_tailsitter.visualization.landing_hover import INK, MUTED, COL, read_binary_stl, side_outline, draw, animate
 
 
@@ -35,8 +35,8 @@ def solve_reference(physics, *, case_path, duration, target_h, seed_stage, targe
 
     from experiments.common import read_json
     from experiments.config import load_config, make_demand, make_ocp_config
-    from ocp.lifted import LiftedFlatOCP
-    from ocp.transcription import DirectTranscription
+    from dr_tailsitter.ocp.lifted import LiftedFlatOCP
+    from dr_tailsitter.ocp.transcription import DirectTranscription
     from experiments.studies.objectives_thrust_transition_20261126.snap import objective_expression
 
     case = read_json(case_path)
