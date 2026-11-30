@@ -110,6 +110,15 @@ def landing_table(reference, times):
     for key in keys:
         bad |= ~np.isfinite(table[key])
     bad |= table["thrust_N"] <= 0.0
+    if not times.size:
+        raise ValueError("landing reference has no samples")
+    if bad.all():
+        statuses = sorted({str(sample.get("inverse_status", "unknown")) for sample in samples})
+        raise ValueError(
+            f"landing reference has no valid inverse samples ({times.size} samples; "
+            f"inverse statuses: {', '.join(statuses)}). Check the model configuration "
+            "and install the opt extra if the implicit kernel is enabled."
+        )
     if bad.any():
         good = ~bad
         for key in keys:

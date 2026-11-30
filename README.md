@@ -40,7 +40,9 @@ python -m venv .venv
 .venv/Scripts/python -m unittest discover -s tests -v
 ```
 
-The minimum-snap experiment needs the optional CasADi dependency and IPOPT:
+The supplied task configurations enable the CasADi implicit inverse kernel. Install
+`.[dev,opt]` for the full test suite and the documented experiments, as in the
+quickstart above. The minimum-snap experiment additionally uses IPOPT:
 
 ```bash
 .venv/Scripts/python tools/transition_objectives.py --solve-snap --poses-3d \
