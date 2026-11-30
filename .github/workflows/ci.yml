@@ -19,3 +19,14 @@ jobs:
       # The task configs enable the CasADi implicit inverse kernel.
       - run: pip install -e ".[dev,opt]"
       - run: python -m unittest discover -s tests -v
+      - name: Reproduce pentagon cruise
+        if: matrix.python-version == '3.11'
+        run: |
+          MPLBACKEND=Agg python -m dr_tailsitter pentagon-cruise
+          cat results/cruise/pentagon_20261128/pentagon_cruise_report.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.11'
+        with:
+          name: pentagon-cruise
+          path: results/cruise/pentagon_20261128/
+          if-no-files-found: error
