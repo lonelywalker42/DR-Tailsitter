@@ -6,6 +6,9 @@ import math
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import Mock
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "tools")]
@@ -21,6 +24,21 @@ def physics():
 
 
 class LandingMissionTests(unittest.TestCase):
+    def test_landing_table_rejects_all_invalid_inverse_samples(self):
+        reference = Mock()
+        reference.samples_at_times.return_value = [
+            {"inverse_status": "numerical_failure"},
+            {"inverse_status": "numerical_failure"},
+        ]
+        with self.assertRaisesRegex(ValueError, "no valid inverse samples.*numerical_failure"):
+            lm.landing_table(reference, np.array([0.0, 1.0]))
+
+    def test_landing_table_rejects_empty_reference(self):
+        reference = Mock()
+        reference.samples_at_times.return_value = []
+        with self.assertRaisesRegex(ValueError, "no samples"):
+            lm.landing_table(reference, np.array([], dtype=float))
+
     def test_reference_reaches_target_altitude(self):
         p = physics()
         duration = lm.solve_duration(p, h_target=1.0, h0=50.0, v0=20.0, v1=16.0, gamma1_deg=-4.0)
