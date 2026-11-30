@@ -14,7 +14,7 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 |---|---|---|
 | plant and inverse model | `src/aircraft` | aerodynamic data in JSON, constant-maneuver inverse, execution plant |
 | reference / transcription | `src/reference`, `src/ocp` | degree-7 flat spline, direct transcription, lifted OCP, dense audit |
-| solvers | `src/solvers` | SLSQP / SQP / COBYQA / TRUST-CONSTR registry |
+| solvers | `src/solvers` | SLSQP registry; lifted IPOPT is called directly by the OCP |
 | capability | `src/capability` | constant-maneuver classification, demand, correction |
 | transition objectives | `tools/transition_objectives.py` | `Jt` / `Jh` references, fixed-duration minimum `Js`, (x, H) figures, 3D poses |
 | five-leg cruise | `tools/pentagon_cruise.py` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
@@ -49,6 +49,12 @@ quickstart above. The minimum-snap experiment additionally uses IPOPT:
     --snap-duration 2.6476277667442987 \
     --output results/transition_objectives/objectives_three_way_T2648
 ```
+
+## Architecture and unified CLI
+
+See [docs/architecture.md](docs/architecture.md) for the module boundaries and compatibility policy.
+From an editable source checkout, run `python -m dr_tailsitter --help` or
+`python -m dr_tailsitter pentagon-cruise --help`. The original scripts remain supported.
 
 ## Model data
 
@@ -88,4 +94,3 @@ the full acceptance audit, and aerodynamic data that must be re-identified for a
 ## License
 
 Apache-2.0. See `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md`.
-
