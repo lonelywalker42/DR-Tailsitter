@@ -9,7 +9,7 @@ the tracking envelope and is reported as such.
 Outputs: pose figure with the STL side silhouette overlaid on the (x, H) trajectory, an animated GIF
 of the same panel, the tracked trace and a report.
 
-    python tools/landing_hover.py --target-x 620 --duration 60
+    python -m dr_tailsitter landing-hover --target-x 620 --duration 60
 """
 from __future__ import annotations
 

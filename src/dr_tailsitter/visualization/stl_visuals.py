@@ -4,8 +4,8 @@ The Blender side lives in ``tools/blender_render_scene.py``; this driver prepare
 (from the saved minimum-time reference or from a landing trace), invokes Blender headless, and builds
 the GIF with Pillow.
 
-    python tools/stl_visuals.py --scenario transition
-    python tools/stl_visuals.py --scenario landing --trace results/landing/landing_mission.npz
+    python -m dr_tailsitter stl-visuals --scenario transition
+    python -m dr_tailsitter stl-visuals --scenario landing --trace results/landing/landing_mission.npz
 """
 from __future__ import annotations
 

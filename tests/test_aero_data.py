@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
-from aircraft.parameters import load_model_bundle  # noqa: E402
+from dr_tailsitter.aircraft.parameters import load_model_bundle  # noqa: E402
 
 
 class AeroDataTests(unittest.TestCase):

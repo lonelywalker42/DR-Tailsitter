@@ -1,11 +1,11 @@
 """TVLQR tracking of the floor-constrained vertical landing plan.
 
-The floor plan (``H >= 0``) from ``tools/landing_floor_compare.py`` had no closed-loop record, so
+The floor plan (``H >= 0``) from ``python -m dr_tailsitter landing-floor-compare`` had no closed-loop record, so
 this tool rebuilds the baseline and floor plans with the same backward contract, keeps the full
 continuous reference (states, commands, derivatives) and tracks each plan on the six-state
-execution plant with the same discrete TVLQR gains used by ``tools/landing_hover.py``.
+execution plant with the same discrete TVLQR gains used by ``python -m dr_tailsitter landing-hover``.
 
-    python tools/landing_floor_track.py --target-x 620 --target-h 2.0 --floor-h 0.0
+    python -m dr_tailsitter landing-floor-track --target-x 620 --target-h 2.0 --floor-h 0.0
 
 Outputs ``results/landing_floor_track``: plans and traces as NPZ, a report, and a two-panel figure.
 """

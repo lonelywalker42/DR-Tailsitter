@@ -6,7 +6,7 @@ lateral motion is modelled here as a bank-limited coordinated turn and the longi
 (speed, altitude) follow first-order loops. Thrust, pitch and elevator limits are read from the
 repository trim tables at the commanded speed, so the envelope is the aircraft's, the dynamics are not.
 
-    python tools/pentagon_cruise.py --output results/cruise/pentagon_20261128
+    python -m dr_tailsitter pentagon-cruise --output results/cruise/pentagon_20261128
 """
 from __future__ import annotations
 

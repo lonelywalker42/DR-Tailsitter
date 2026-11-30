@@ -11,9 +11,10 @@ from unittest.mock import Mock
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "tools")]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
-import landing_mission as lm  # noqa: E402
+from dr_tailsitter.missions import landing as lm  # noqa: E402
+from dr_tailsitter.execution.landing import tvlqr_gains, rollout  # noqa: E402
 from experiments.config import make_physics  # noqa: E402
 
 
@@ -53,9 +54,9 @@ class LandingMissionTests(unittest.TestCase):
         reference, times = lm.build_reference(p, duration, v0=20.0, v1=16.0, gamma1_deg=-4.0,
                                               h0=50.0, target_x=700.0, h_target=1.0)
         table, states, commands, _repaired = lm.landing_table(reference, times)
-        gains = lm.tvlqr_gains(p, states, commands)
+        gains = tvlqr_gains(p, states, commands)
         perturbation = (0.5, math.radians(-0.5), math.radians(1.0), 0.01, 0.0, 0.0)
-        trace = lm.rollout(p, times, states, commands, gains, perturbation=perturbation,
+        trace = rollout(p, times, states, commands, gains, perturbation=perturbation,
                            start_xy=(float(table["px_m"][0]), float(table["h_m"][0])))
         crossing = trace["h"] <= 1.0
         self.assertTrue(bool(crossing.any()), "the vehicle never reaches the target altitude")

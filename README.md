@@ -16,12 +16,12 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 | reference / transcription | `src/dr_tailsitter/reference`, `src/dr_tailsitter/ocp` | degree-7 flat spline, direct transcription, lifted OCP, dense audit |
 | solvers | `src/dr_tailsitter/solvers` | SLSQP registry; lifted IPOPT is called directly by the OCP |
 | capability | `src/dr_tailsitter/capability` | constant-maneuver classification, demand, correction |
-| transition objectives | `tools/transition_objectives.py` | `Jt` / `Jh` references, fixed-duration minimum `Js`, (x, H) figures, 3D poses |
-| five-leg cruise | `tools/pentagon_cruise.py` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
-| cruise-to-touchdown landing | `tools/landing_mission.py` | flat-mapped shallow-descent reference, discrete TVLQR tracking on the execution plant |
-| STL visuals | `tools/stl_visuals.py`, `tools/blender_render_scene.py` | Blender animation GIF and pose grid from `assets/model/DR-Tailsitter.stl` |
-| hover landing | `tools/landing_hover.py` | OCP reference with terminal theta = 90 deg, 200 Hz TVLQR tracking, STL-silhouette pose figure and GIF |
-| altitude floor comparison | `tools/landing_floor_compare.py` | same landing with and without H >= 0, fixed-camera Blender GIFs |
+| transition objectives | `python -m dr_tailsitter transition-objectives` | `Jt` / `Jh` references, fixed-duration minimum `Js`, (x, H) figures, 3D poses |
+| five-leg cruise | `python -m dr_tailsitter pentagon-cruise` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
+| cruise-to-touchdown landing | `python -m dr_tailsitter landing-mission` | flat-mapped shallow-descent reference, discrete TVLQR tracking on the execution plant |
+| STL visuals | `python -m dr_tailsitter stl-visuals`, `tools/blender_render_scene.py` | Blender animation GIF and pose grid from `assets/model/DR-Tailsitter.stl` |
+| hover landing | `python -m dr_tailsitter landing-hover` | OCP reference with terminal theta = 90 deg, 200 Hz TVLQR tracking, STL-silhouette pose figure and GIF |
+| altitude floor comparison | `python -m dr_tailsitter landing-floor-compare` | same landing with and without H >= 0, fixed-camera Blender GIFs |
 | data | `data/model/aero_cfg2.json` | sine-fit coefficients, elevator table, alpha table |
 | model asset | `assets/model/DR-Tailsitter.stl` | binary STL, millimetres, 91,735 facets |
 
@@ -30,12 +30,12 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 ```bash
 python -m venv .venv
 .venv/Scripts/pip install -e ".[dev,opt]"
-.venv/Scripts/python tools/pentagon_cruise.py --speed 18 --bank-max-deg 25
-.venv/Scripts/python tools/landing_mission.py --target-x 700
-.venv/Scripts/python tools/stl_visuals.py --scenario transition
-.venv/Scripts/python tools/landing_hover.py --target-x 620 --duration 60
-.venv/Scripts/python tools/landing_floor_compare.py --target-x 620 --target-h 2.0 --floor-h 0.0
-.venv/Scripts/python tools/transition_objectives.py --poses-3d \
+.venv/Scripts/python -m dr_tailsitter pentagon-cruise --speed 18 --bank-max-deg 25
+.venv/Scripts/python -m dr_tailsitter landing-mission --target-x 700
+.venv/Scripts/python -m dr_tailsitter stl-visuals --scenario transition
+.venv/Scripts/python -m dr_tailsitter landing-hover --target-x 620 --duration 60
+.venv/Scripts/python -m dr_tailsitter landing-floor-compare --target-x 620 --target-h 2.0 --floor-h 0.0
+.venv/Scripts/python -m dr_tailsitter transition-objectives --poses-3d \
     --output results/transition_objectives/objectives_three_way
 .venv/Scripts/python -m unittest discover -s tests -v
 ```
@@ -45,19 +45,19 @@ The supplied task configurations enable the CasADi implicit inverse kernel. Inst
 quickstart above. The minimum-snap experiment additionally uses IPOPT:
 
 ```bash
-.venv/Scripts/python tools/transition_objectives.py --solve-snap --poses-3d \
+.venv/Scripts/python -m dr_tailsitter transition-objectives --solve-snap --poses-3d \
     --snap-duration 2.6476277667442987 \
     --output results/transition_objectives/objectives_three_way_T2648
 ```
 
 ## Architecture and unified CLI
 
-See [docs/architecture.md](docs/architecture.md) for the module boundaries and compatibility policy.
+See [docs/architecture.md](docs/architecture.md) for the module boundaries and namespace policy.
 From an editable source checkout, run `python -m dr_tailsitter --help` or
-`python -m dr_tailsitter pentagon-cruise --help`. The original scripts remain supported. Core imports now use `dr_tailsitter.aircraft`,
+`python -m dr_tailsitter pentagon-cruise --help`. Core imports use `dr_tailsitter.aircraft`,
 `dr_tailsitter.reference`, `dr_tailsitter.ocp`, `dr_tailsitter.capability`,
 `dr_tailsitter.execution`, `dr_tailsitter.solvers` and `dr_tailsitter.utils`.
-Legacy module names remain compatibility aliases.
+The old unqualified core packages and forwarding scripts have been removed. Use `python -m dr_tailsitter <command>` and the qualified imports; only the Blender-side renderer remains in `tools/`. Historical reports retain their original commands; see [reproduce.md](docs/reproduce.md) for current equivalents.
 
 ## Model data
 

@@ -27,7 +27,7 @@ limits are taken from the plant trim tables at the commanded speed.
 
 ## Landing
 
-`tools/landing_mission.py` builds a shallow-descent reference from smooth speed (20 -> 16 m/s) and
+`python -m dr_tailsitter landing-mission` builds a shallow-descent reference from smooth speed (20 -> 16 m/s) and
 flight-path-angle (0 -> -4 deg) ramps and shifts it so the integrated terminal point is the requested
 touchdown station. The reference is converted to execution states through the complete flat inverse,
 and a discrete TVLQR (20 ms gains, 5 ms plant integration) tracks it on the six-state plant.

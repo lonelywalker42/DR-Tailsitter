@@ -5,7 +5,7 @@ terminal height target. The unconstrained plan dips well below ground on its des
 enforces ``height >= --floor-h`` at every height node (continuation is used from the unconstrained
 seed because the direct solve is locally infeasible).
 
-    python tools/landing_floor_compare.py
+    python -m dr_tailsitter landing-floor-compare
 """
 from __future__ import annotations
 
