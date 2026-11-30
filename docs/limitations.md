@@ -17,4 +17,4 @@
    is a shallow forward touchdown with residual speed.
 
 9. **STL orientation depends on the model axis.** `tools/stl_visuals.py --nose-axis` selects the
-   forward axis; the default `+y` matches the shipped asset but must be re-checked for another mesh.
+   forward axis; the default `cad` matches the shipped asset (nose -Z, span +X) but must be re-checked for another mesh.

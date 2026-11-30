@@ -43,3 +43,19 @@ Five-leg cruise: lap 152.58 s, maximum cross-track 8.45 m, final position within
 
 Landing: 56.36 s reference, touchdown 672.9 m / 1.00 m (27.1 m short of the 700 m station),
 maximum tracking errors 1.13 m/s in V, 1.51 deg in gamma, 2.27 deg in theta.
+
+## Unified command line (source checkout)
+
+After activating the virtual environment on Windows or POSIX, use:
+
+```bash
+python -m pip install -e ".[dev,opt]"
+python -m dr_tailsitter --help
+python -m dr_tailsitter pentagon-cruise --output results/cruise/pentagon_cruise
+python -m dr_tailsitter transition-objectives --poses-3d
+python -m dr_tailsitter landing-mission --target-x 700
+python -m dr_tailsitter landing-vertical-scene --no-render
+python -m unittest discover -s tests -v
+```
+
+Each original `tools/` entry point maps to the same command name with hyphens instead of underscores (except the Blender-side renderer, which must run inside Blender). For the capability study, use `python -m dr_tailsitter capability run --config configs/studies/capability/20261127-lf-dtc-80N.json`. Archived inputs and output locations are unchanged; see [architecture](architecture.md).
