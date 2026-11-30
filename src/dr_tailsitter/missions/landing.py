@@ -61,7 +61,7 @@ def solve_duration(physics, *, h_target, h0, v0, v1, gamma1_deg, count=401):
 
 def build_reference(physics, duration, *, v0, v1, gamma1_deg, h0, target_x, h_target, count=1201):
     """Continuous reference with complete inverse, shifted so the touchdown hits ``target_x``."""
-    from reference.path import build_reference_path
+    from dr_tailsitter.reference.path import build_reference_path
 
     times, z, ell = build_profile(duration, v0=v0, v1=v1, gamma1_deg=gamma1_deg, h0=h0, count=count)
     shift_x = float(target_x) - float(z[-1, 0])

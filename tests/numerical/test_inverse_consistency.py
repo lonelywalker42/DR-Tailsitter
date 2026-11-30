@@ -1,11 +1,11 @@
 """Independent forward/inverse and branch-local differentiation checks."""
 import unittest
 import numpy as np
-from aircraft.physics import PhysicsAdapter, PhysicsConfig
-from aircraft.inverse import reconstruct, alpha_roots
-from aircraft.implicit import FIELDS
-from aircraft.dynamics import planning_rhs, execution_rhs
-from ocp.derivatives import physical_rows
+from dr_tailsitter.aircraft.physics import PhysicsAdapter, PhysicsConfig
+from dr_tailsitter.aircraft.inverse import reconstruct, alpha_roots
+from dr_tailsitter.aircraft.implicit import FIELDS
+from dr_tailsitter.aircraft.dynamics import planning_rhs, execution_rhs
+from dr_tailsitter.ocp.derivatives import physical_rows
 
 
 def query(p, x, anchor=None):

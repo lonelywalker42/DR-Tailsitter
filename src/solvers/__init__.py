@@ -1,5 +1,2 @@
-"""NLP contract (NLPProblem/NLPResult) and the SLSQP backend used by the sequential reference OCP."""
-
-from solvers.interfaces import ConstraintSpec, NLPProblem, NLPResult, SolverUnavailableError
-
-__all__ = ["ConstraintSpec", "NLPProblem", "NLPResult", "SolverUnavailableError"]
+"""Compatibility package; new code should use dr_tailsitter.solvers."""
+from dr_tailsitter.solvers import *  # noqa: F401,F403

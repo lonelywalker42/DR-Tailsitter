@@ -1,7 +1,7 @@
 """Endpoint constraints survive arbitrary free spline coordinates."""
 import unittest
 import numpy as np
-from reference.flat_spline import basis_matrix, endpoint_elimination, endpoint_values
+from dr_tailsitter.reference.flat_spline import basis_matrix, endpoint_elimination, endpoint_values
 
 
 class FlatSplineTests(unittest.TestCase):

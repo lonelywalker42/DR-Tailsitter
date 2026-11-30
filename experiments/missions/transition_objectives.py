@@ -19,7 +19,7 @@ import numpy as np
 from dr_tailsitter.paths import ROOT
 
 from experiments.common import read_json  # noqa: E402
-from reference.objectives import reference_height_integral  # noqa: E402
+from dr_tailsitter.reference.objectives import reference_height_integral  # noqa: E402
 
 from dr_tailsitter.visualization.transition import (INK, MUTED, OBJ_COLOR, TIME_COLOR, AIRFRAME_GEOMS, AIRFRAME_SPAN_M, pitch_matrix, _aircraft_icon, draw_poses, draw_poses_3d, draw)
 
@@ -74,7 +74,7 @@ def solve_min_snap(spec, seed_name, duration_s, *, max_iter=800, max_wall_s=900.
 
     from experiments.config import load_config, make_ocp_config, make_physics
     from experiments.common import study_run
-    from ocp.lifted import LiftedFlatOCP
+    from dr_tailsitter.ocp.lifted import LiftedFlatOCP
     from experiments.studies.objectives_thrust_transition_20261126.snap import objective_expression
 
     source = spec["profiles"]["references"][seed_name]
@@ -103,7 +103,7 @@ def solve_min_snap(spec, seed_name, duration_s, *, max_iter=800, max_wall_s=900.
                     max_wall_time=float(max_wall_s), tol=2e-8)
     families = opt.evaluate(out.q, out.alpha_rad)["families"]
     js_final = float(raw(np.r_[out.q[:2 * opt.nf], out.q[2 * opt.nf], out.alpha_rad]))
-    from ocp.transcription import DirectTranscription
+    from dr_tailsitter.ocp.transcription import DirectTranscription
     from experiments.config import make_demand
 
     reference = DirectTranscription(physics, make_demand(data), cfg).reference_from_q(

@@ -25,7 +25,7 @@ import numpy as np
 from dr_tailsitter.paths import ROOT
 
 from dr_tailsitter.missions.landing import smoothstep, derivatives, build_profile, solve_duration, build_reference, landing_table
-from execution.landing import tvlqr_gains, rollout
+from dr_tailsitter.execution.landing import tvlqr_gains, rollout
 from dr_tailsitter.visualization.landing import INK, MUTED, COL, draw, draw_attitudes
 
 def main(argv=None):

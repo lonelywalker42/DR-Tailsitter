@@ -5,11 +5,11 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 import numpy as np
-from aircraft.physics import PhysicsQuery
+from dr_tailsitter.aircraft.physics import PhysicsQuery
 from experiments.config import make_physics, make_demand, make_ocp_config
-from ocp.audit import audit_candidate, independent_audit_times, dense_physical_audit, task_contract_audit
-from ocp.transcription import DirectTranscription
-from ocp.verification import acceptance
+from dr_tailsitter.ocp.audit import audit_candidate, independent_audit_times, dense_physical_audit, task_contract_audit
+from dr_tailsitter.ocp.transcription import DirectTranscription
+from dr_tailsitter.ocp.verification import acceptance
 
 ROOT = Path(__file__).resolve().parents[2]
 

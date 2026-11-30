@@ -50,8 +50,8 @@ import numpy as np
 
 TOPIC = 'capability'
 PARTS = ('corridors', 'maneuver_sets', 'c0_projection', 'profiles')
-SOURCES = ('src/capability/maneuver.py', 'src/capability/correction.py', 'src/aircraft/physics.py',
-           'src/aircraft/inverse.py')
+SOURCES = ('src/dr_tailsitter/capability/maneuver.py', 'src/dr_tailsitter/capability/correction.py', 'src/dr_tailsitter/aircraft/physics.py',
+           'src/dr_tailsitter/aircraft/inverse.py')
 
 
 def grid(axis):
@@ -80,7 +80,7 @@ def load_reference(spec, name, p):
         return restore_reference(read_json(ROOT/source['saved']), p)
     from dataclasses import replace
     from experiments.config import load_config, make_demand, make_ocp_config
-    from ocp.transcription import DirectTranscription
+    from dr_tailsitter.ocp.transcription import DirectTranscription
     run = read_json(ROOT/source['reference_ocp'])
     _, run_id, _ = study_run('reference_ocp', ROOT/source['reference_ocp'])
     case = read_json(ROOT/'docs/data/reference_ocp'/run_id/(source['case']+'.json'))
@@ -102,7 +102,7 @@ def load_reference(spec, name, p):
 
 
 def classify_grid(p, points, shape):
-    from capability.maneuver import classify
+    from dr_tailsitter.capability.maneuver import classify
     res = np.array([classify(p, y, a) for y, a in points], dtype=float).reshape(*shape, 4)
     return dict(code=res[..., 0].astype(np.int8), binding=res[..., 1].astype(np.int8),
                 margin=res[..., 2].astype(np.float32), e1=res[..., 3].astype(np.int8))
@@ -139,7 +139,7 @@ def maneuver_set_job(spec, out, index):
 
 def c0_projection_job(spec, out, index):
     """Evaluate C0 existence and best constant-maneuver margin across an (nx, nz) bank at one gamma."""
-    from capability.maneuver import CODES, classify
+    from dr_tailsitter.capability.maneuver import CODES, classify
     c0 = spec['c0_projection']
     p = physics(spec)
     v_axis = grid(c0['V_mps'])
@@ -201,7 +201,7 @@ def reference_sample(spec, name, phase, p):
 
 
 def section(out, name, phase, p, y, a0, prof):
-    from capability.maneuver import section_axes
+    from dr_tailsitter.capability.maneuver import section_axes
     margin = float(prof.get('section_margin', 1.2))
     half_width = float(prof.get('section_half_width', 1.0))
     nx_axis, nz_axis = section_axes(a0, half_width=half_width, margin=margin)
@@ -255,7 +255,7 @@ def reference_trace_job(spec, out, name):
 
 
 def profile_job(spec, out, name, phase):
-    from capability.maneuver import CODES, classify, first_exit_radius
+    from dr_tailsitter.capability.maneuver import CODES, classify, first_exit_radius
     prof = spec['profiles']
     p = physics(spec)
     ref, y, a0 = reference_sample(spec, name, phase, p)

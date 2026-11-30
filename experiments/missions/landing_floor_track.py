@@ -30,7 +30,7 @@ TABLE_KEYS = ("px_m", "h_m", "V_mps", "gamma_rad", "theta_rad", "q_radps", "thru
 def reference_table(physics, cfg, data, q, *, samples=1201):
     """Continuous reference with states, commands and their derivatives."""
     from experiments.config import make_demand
-    from ocp.transcription import DirectTranscription
+    from dr_tailsitter.ocp.transcription import DirectTranscription
 
     reference = DirectTranscription(physics, make_demand(data), cfg).reference_from_q(
         q, planner_status="landing_floor_track", evaluate_inverse=True, metadata={})
@@ -64,7 +64,7 @@ def main(argv=None):
 
     from experiments.common import read_json
     from experiments.config import load_config, make_physics
-    from execution.landing import track
+    from dr_tailsitter.execution.landing import track
 
     case = read_json(CASE)
     stage = case["stages"][-1]

@@ -4,9 +4,9 @@ This is a source-checkout research application. Run `pip install -e ".[dev,opt]"
 
 | Layer | Location | Contract |
 |---|---|---|
-| Physics and mathematical core | src/aircraft, src/reference, src/ocp, src/capability, src/solvers | Existing public imports and provenance paths retained |
+| Physics and mathematical core | src/dr_tailsitter/{aircraft,reference,ocp,capability,solvers} | Canonical implementations; old submodules are identity-preserving aliases |
 | Reusable mission primitives | src/dr_tailsitter/missions | Landing reference preparation, reduced-order cruise |
-| Execution | src/execution | Existing TVLQR and historical landing policies, with shared Riccati gain calculation |
+| Execution | src/dr_tailsitter/execution | Existing TVLQR and historical landing policies, with shared Riccati gain calculation |
 | Experiment orchestration | experiments/missions, experiments/studies | Config loading, optimization, outputs and report generation |
 | Visualization | src/dr_tailsitter/visualization | Figures, STL utilities and scene preparation |
 | Legacy entry points | tools | Thin forwarding scripts; Blender-side script stays separate because it needs bpy |
@@ -18,8 +18,8 @@ The shallow and hover tracking policies retain their original, distinct scaling 
 
 ## Migration boundary
 
-The historical top-level core packages are not relocated in this change: their import paths are used by saved provenance, notebooks and experiments. New reusable modules are under dr_tailsitter; a future core namespace migration needs explicit compatibility tests and provenance updates. The archived OCP configurations and data are inputs to the existing tools, not guaranteed re-solves. The capability study's historical figures/summary actions refer to an unavailable analysis package; this change does not recreate that package. Blender renders and long OCP re-solves remain separate validation tasks.
+All seven core packages now live under `src/dr_tailsitter/`. New internal imports and experiment provenance use these paths. The old top-level packages remain thin compatibility shims: importing an old submodule returns the identical canonical module object, avoiding duplicate classes and caches. Historical provenance and archived outputs are not rewritten. The archived OCP configurations and data are inputs to the existing tools, not guaranteed re-solves. The capability study's historical figures/summary actions refer to an unavailable analysis package; this change does not recreate that package. Blender renders and long OCP re-solves remain separate validation tasks.
 
 ## Tests
 
-`python -m unittest discover -s tests -v` discovers original regressions and the new unit/numerical/integration subpackages. CLI help, legacy import identity, Riccati and spline endpoint regressions, generated cruise/landing/transition artifacts, and archived scene JSON regeneration are tested without invoking long optimization or Blender. CI is a software regression check, not a flight-validation claim.
+`python -m unittest discover -s tests -v` discovers original regressions and the new unit/numerical/integration subpackages. CLI help, legacy import identity, Riccati and spline endpoint regressions, generated cruise/landing/transition artifacts, and archived scene JSON regeneration are tested without invoking long optimization or Blender. Additional numerical checks cover root/force balance, forward and actuator RHS back-substitution, independent Jet versus AD outputs, branch-local finite-difference implicit and physical-constraint Jacobians, archived candidate audit and fail-closed negative controls. CI is a software regression check, not a flight-validation claim.

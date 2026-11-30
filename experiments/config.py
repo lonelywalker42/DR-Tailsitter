@@ -26,10 +26,10 @@ from dataclasses import fields
 from pathlib import Path
 from typing import Any, Mapping
 
-from aircraft.physics import PhysicsAdapter, PhysicsConfig
-from ocp.config import OCPConfig
-from capability.demand import demand_from_config
-from utils.utils import dependency_manifest, git_revision, sha256_file, sha256_json
+from dr_tailsitter.aircraft.physics import PhysicsAdapter, PhysicsConfig
+from dr_tailsitter.ocp.config import OCPConfig
+from dr_tailsitter.capability.demand import demand_from_config
+from dr_tailsitter.utils.utils import dependency_manifest, git_revision, sha256_file, sha256_json
 
 
 def load_config(path: str | Path) -> dict[str, Any]:

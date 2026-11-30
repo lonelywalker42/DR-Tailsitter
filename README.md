@@ -12,10 +12,10 @@ for transition trajectory optimization, three objectives (minimum time `Jt`, min
 
 | Area | Module | Notes |
 |---|---|---|
-| plant and inverse model | `src/aircraft` | aerodynamic data in JSON, constant-maneuver inverse, execution plant |
-| reference / transcription | `src/reference`, `src/ocp` | degree-7 flat spline, direct transcription, lifted OCP, dense audit |
-| solvers | `src/solvers` | SLSQP registry; lifted IPOPT is called directly by the OCP |
-| capability | `src/capability` | constant-maneuver classification, demand, correction |
+| plant and inverse model | `src/dr_tailsitter/aircraft` | aerodynamic data in JSON, constant-maneuver inverse, execution plant |
+| reference / transcription | `src/dr_tailsitter/reference`, `src/dr_tailsitter/ocp` | degree-7 flat spline, direct transcription, lifted OCP, dense audit |
+| solvers | `src/dr_tailsitter/solvers` | SLSQP registry; lifted IPOPT is called directly by the OCP |
+| capability | `src/dr_tailsitter/capability` | constant-maneuver classification, demand, correction |
 | transition objectives | `tools/transition_objectives.py` | `Jt` / `Jh` references, fixed-duration minimum `Js`, (x, H) figures, 3D poses |
 | five-leg cruise | `tools/pentagon_cruise.py` | line vector field + fillet arcs, coordinated-turn kinematics, trim envelope |
 | cruise-to-touchdown landing | `tools/landing_mission.py` | flat-mapped shallow-descent reference, discrete TVLQR tracking on the execution plant |
@@ -54,7 +54,10 @@ quickstart above. The minimum-snap experiment additionally uses IPOPT:
 
 See [docs/architecture.md](docs/architecture.md) for the module boundaries and compatibility policy.
 From an editable source checkout, run `python -m dr_tailsitter --help` or
-`python -m dr_tailsitter pentagon-cruise --help`. The original scripts remain supported.
+`python -m dr_tailsitter pentagon-cruise --help`. The original scripts remain supported. Core imports now use `dr_tailsitter.aircraft`,
+`dr_tailsitter.reference`, `dr_tailsitter.ocp`, `dr_tailsitter.capability`,
+`dr_tailsitter.execution`, `dr_tailsitter.solvers` and `dr_tailsitter.utils`.
+Legacy module names remain compatibility aliases.
 
 ## Model data
 

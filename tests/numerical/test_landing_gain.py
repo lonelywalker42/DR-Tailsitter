@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 from scipy.linalg import solve_discrete_are
-from execution.landing import pointwise_gain
+from dr_tailsitter.execution.landing import pointwise_gain
 
 
 class LandingGainTests(unittest.TestCase):
